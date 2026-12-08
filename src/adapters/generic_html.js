@@ -1,0 +1,121 @@
+import * as cheerio from 'cheerio';
+import { fetchText } from '../lib/http.js';
+import { normalizeNotice, resolveUrl } from '../schema/notice.js';
+
+const NOISE_LINK_TEXT = /^(home|about|contact|login|register|skip to|menu|read more|view all|click here|download|more|here|archive|back|next|prev|sitemap|faq|help|privacy|terms)$/i;
+const NOTICE_KEYWORDS = /\b(notice|notification|result|admit|hall\s*ticket|answer\s*key|schedule|date\s*sheet|timetable|exam|recruitment|vacancy|advt|advertisement|circular|merit|counselling|counseling|registration|cut\s*off|score\s*card|corrigendum|addendum|announcement|bulletin|career|latest\s*update|important\s*date|admission|syllabus)\b/i;
+
+/**
+ * Schema-aware HTML extractor.
+ * Uses portal-specific selectors when configured (`portal.schema`),
+ * or falls back to structured notice-link & table-row extraction.
+ */
+export async function scrapeHtmlPortal(portal) {
+  const urls = Array.isArray(portal.noticeUrls) && portal.noticeUrls.length > 0
+    ? portal.noticeUrls
+    : [portal.url];
+
+  const results = [];
+  const seenUrls = new Set();
+
+  for (const targetUrl of urls) {
+    let { body, finalUrl } = await fetchText(targetUrl);
+    let $ = cheerio.load(body);
+
+    // Follow <meta http-equiv="refresh" content="0;url=..."> redirect pages (up to 2 hops)
+    for (let hop = 0; hop < 2; hop++) {
+      const refreshContent = $('meta[http-equiv="refresh" i]').attr('content') || '';
+      const urlMatch = refreshContent.match(/url\s*=\s*['"]?([^'">\s]+)/i);
+      if (!urlMatch) break;
+      const nextUrl = resolveUrl(urlMatch[1], finalUrl);
+      if (!nextUrl || nextUrl === finalUrl) break;
+      const nextRes = await fetchText(nextUrl);
+      body = nextRes.body;
+      finalUrl = nextRes.finalUrl;
+      $ = cheerio.load(body);
+    }
+
+    // Follow <frame src="..."> if the page is a frameset (e.g. RBSE)
+    const frames = $('frame[src]')
+      .map((_, el) => resolveUrl($(el).attr('src'), finalUrl))
+      .get()
+      .filter(Boolean);
+
+    const pagesToParse = frames.length > 0
+      ? (await Promise.allSettled(frames.slice(0, 4).map((u) => fetchText(u))))
+          .filter((r) => r.status === 'fulfilled')
+          .map((r) => ({ body: r.value.body, finalUrl: r.value.finalUrl }))
+      : [{ body, finalUrl }];
+
+    for (const page of pagesToParse) {
+      extractFromHtml(page.body, page.finalUrl, portal, results, seenUrls);
+    }
+  }
+
+  return results.slice(0, 40);
+}
+
+export function extractFromHtml(body, finalUrl, portal, results, seenUrls) {
+  const $ = cheerio.load(body);
+  const schema = portal.schema || {};
+
+  const pushItem = (headline, href, noticeDate = '') => {
+    const cleanTitle = String(headline || '').replace(/\s+/g, ' ').trim();
+    const absUrl = resolveUrl(href, finalUrl);
+    if (!cleanTitle || cleanTitle.length < 8 || NOISE_LINK_TEXT.test(cleanTitle)) return;
+    if (!absUrl || absUrl.startsWith('javascript:') || absUrl.startsWith('mailto:') || absUrl.endsWith('#')) return;
+    if (seenUrls.has(absUrl + '|' + cleanTitle)) return;
+    seenUrls.add(absUrl + '|' + cleanTitle);
+
+    const normalized = normalizeNotice(
+      {
+        category: portal.category,
+        headline: cleanTitle,
+        pdfPath: absUrl,
+        noticeDate,
+      },
+      finalUrl
+    );
+    if (normalized) results.push(normalized);
+  };
+
+  if (schema.itemSelector) {
+    $(schema.itemSelector).each((_, el) => {
+      const $el = $(el);
+      const $link = schema.linkSelector ? $el.find(schema.linkSelector).first() : $el.is('a') ? $el : $el.find('a').first();
+      const href = $link.attr('href') || '';
+      const title = schema.titleSelector ? $el.find(schema.titleSelector).text() : $link.text() || $el.text();
+      const dateText = schema.dateSelector ? $el.find(schema.dateSelector).text() : '';
+      pushItem(title, href, dateText);
+    });
+    return results;
+  }
+
+  // Fallback 1: Table rows containing PDF or notice links (common in .gov.in/.nic.in)
+  $('table tr').each((_, tr) => {
+    const $tr = $(tr);
+    const $links = $tr.find('a[href]');
+    if ($links.length === 0) return;
+    const $pdfLink = $links.filter((_, a) => /\.pdf(\?|$)/i.test($(a).attr('href') || '')).first();
+    const $targetLink = $pdfLink.length ? $pdfLink : $links.first();
+    const href = $targetLink.attr('href') || '';
+    const rowText = $tr.text().replace(/\s+/g, ' ').trim();
+    const linkText = $targetLink.text().replace(/\s+/g, ' ').trim();
+    const title = linkText.length >= 12 && !NOISE_LINK_TEXT.test(linkText) ? linkText : rowText;
+    const dateMatch = rowText.match(/\b(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{4})\b/);
+    if (/\.pdf(\?|$)/i.test(href) || NOTICE_KEYWORDS.test(title)) {
+      pushItem(title, href, dateMatch ? dateMatch[1] : '');
+    }
+  });
+
+  // Fallback 2: Marquee / list / card notice links
+  $('a[href]').each((_, a) => {
+    const $a = $(a);
+    const href = $a.attr('href') || '';
+    const text = $a.text().replace(/\s+/g, ' ').trim();
+    const isPdf = /\.pdf(\?|$)/i.test(href);
+    if (isPdf || NOTICE_KEYWORDS.test(text)) {
+      pushItem(text, href, '');
+    }
+  });
+}

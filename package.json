@@ -1,0 +1,22 @@
+{
+  "name": "official-website-notice-scraping",
+  "version": "1.0.0",
+  "description": "High-accuracy, schema-driven official exam & government portal notice scraper",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "probe": "node src/probe.js",
+    "scrape": "node src/index.js",
+    "validate": "node src/validate_registry.js"
+  },
+  "keywords": [
+    "official-scraper",
+    "exam-notices",
+    "schema-driven"
+  ],
+  "private": true,
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "playwright": "^1.65.2"
+  }
+}

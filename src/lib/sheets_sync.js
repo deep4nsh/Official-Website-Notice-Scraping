@@ -1,0 +1,151 @@
+import crypto from 'node:crypto';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { requestRaw } from './http.js';
+
+const execFileAsync = promisify(execFile);
+const DEFAULT_SPREADSHEET_ID = '1YPij4_ByCyKwwPvYY2vRJ88vZno2SWosIaLssIlHr1I';
+const DEFAULT_SHEET_NAME = 'Sheet1';
+const BATCH_SIZE = 500;
+
+function toRowArray(n) {
+  return [
+    n.Category ?? '',
+    n['Scrape Date'] ?? '',
+    n['Notice Date'] ?? '',
+    n.headline ?? '',
+    n.pdfPath ?? '',
+    n.Sequence ?? '',
+    n.Template ?? '',
+    n.Type ?? 'Processed',
+  ];
+}
+
+function base64Url(input) {
+  return Buffer.from(input)
+    .toString('base64')
+    .replace(/=/g, '')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_');
+}
+
+async function getServiceAccountToken(sa) {
+  const now = Math.floor(Date.now() / 1000);
+  const header = base64Url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const claim = base64Url(
+    JSON.stringify({
+      iss: sa.client_email,
+      scope: 'https://www.googleapis.com/auth/spreadsheets',
+      aud: 'https://oauth2.googleapis.com/token',
+      exp: now + 3600,
+      iat: now,
+    })
+  );
+  const unsigned = `${header}.${claim}`;
+  const sign = crypto.createSign('RSA-SHA256');
+  sign.update(unsigned);
+  const signature = base64Url(sign.sign(sa.private_key));
+  const jwt = `${unsigned}.${signature}`;
+
+  const body = new URLSearchParams({
+    grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+    assertion: jwt,
+  }).toString();
+
+  const res = await requestRaw('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body,
+  });
+  if (res.status !== 200) {
+    throw new Error(`OAuth token error (${res.status}): ${res.body}`);
+  }
+  return JSON.parse(res.body).access_token;
+}
+
+async function appendViaServiceAccount(rows, spreadsheetId, sheetName, saJson) {
+  const sa = JSON.parse(saJson);
+  const token = await getServiceAccountToken(sa);
+  const range = encodeURIComponent(`${sheetName}!A:H`);
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
+
+  for (let i = 0; i < rows.length; i += BATCH_SIZE) {
+    const chunk = rows.slice(i, i + BATCH_SIZE);
+    const res = await requestRaw(url, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ values: chunk }),
+    });
+    if (res.status < 200 || res.status >= 300) {
+      throw new Error(`Sheets API append failed (${res.status}): ${res.body}`);
+    }
+  }
+}
+
+async function appendViaWebhook(rows, webhookUrl) {
+  for (let i = 0; i < rows.length; i += BATCH_SIZE) {
+    const chunk = rows.slice(i, i + BATCH_SIZE);
+    const res = await requestRaw(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rows: chunk }),
+    });
+    if (res.status < 200 || res.status >= 400) {
+      throw new Error(`Sheets webhook failed (${res.status}): ${res.body}`);
+    }
+  }
+}
+
+async function appendViaGsheetsCli(rows, spreadsheetId, sheetName) {
+  const escapeCell = (val) =>
+    String(val ?? '')
+      .replace(/,/g, '\\,')
+      .replace(/\|/g, '/')
+      .replace(/[\r\n]+/g, ' ');
+
+  for (let i = 0; i < rows.length; i += 50) {
+    const chunk = rows.slice(i, i + 50);
+    const batchArg = chunk.map((r) => r.map(escapeCell).join(',')).join('|');
+    await execFileAsync('gsheets', [
+      'mutate',
+      'append',
+      spreadsheetId,
+      `${sheetName}!A:H`,
+      batchArg,
+    ]);
+  }
+}
+
+/**
+ * Sync normalized notices to Google Sheets.
+ * Returns { synced: number, mode: string }.
+ */
+export async function syncNoticesToSheet(notices, options = {}) {
+  if (!notices || notices.length === 0) {
+    return { synced: 0, mode: 'NO_NEW_ROWS' };
+  }
+
+  const rows = notices.map(toRowArray);
+  const spreadsheetId = process.env.SPREADSHEET_ID || DEFAULT_SPREADSHEET_ID;
+  const sheetName = process.env.SHEET_NAME || DEFAULT_SHEET_NAME;
+
+  if (process.env.GOOGLE_SERVICE_ACCOUNT_JSON) {
+    await appendViaServiceAccount(rows, spreadsheetId, sheetName, process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
+    return { synced: rows.length, mode: 'SERVICE_ACCOUNT_API' };
+  }
+
+  if (process.env.SHEETS_WEBHOOK_URL) {
+    await appendViaWebhook(rows, process.env.SHEETS_WEBHOOK_URL);
+    return { synced: rows.length, mode: 'APPS_SCRIPT_WEBHOOK' };
+  }
+
+  if (options.useCli || process.env.USE_GSHEETS_CLI === '1') {
+    await appendViaGsheetsCli(rows, spreadsheetId, sheetName);
+    return { synced: rows.length, mode: 'GSHEETS_CLI' };
+  }
+
+  return { synced: 0, mode: 'SKIPPED_NO_CREDENTIALS' };
+}
