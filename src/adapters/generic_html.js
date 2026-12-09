@@ -113,8 +113,9 @@ export function extractFromHtml(body, finalUrl, portal, results, seenUrls) {
     const $a = $(a);
     const href = $a.attr('href') || '';
     const text = $a.text().replace(/\s+/g, ' ').trim();
-    const isPdf = /\.pdf(\?|$)/i.test(href);
-    if (isPdf || NOTICE_KEYWORDS.test(text)) {
+    const isPdfOrHandler = /\.(pdf|ashx)(\?|$)/i.test(href) || /getImageHandler/i.test(href);
+    const isBareDate = /^\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{4}$/.test(text);
+    if ((isPdfOrHandler && !isBareDate) || NOTICE_KEYWORDS.test(text)) {
       pushItem(text, href, '');
     }
   });
