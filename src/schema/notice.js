@@ -1,7 +1,8 @@
 /**
  * Strict schema normalizer and validator for the Official Tracker Google Sheet.
- * Columns: Category | Scrape Date | Notice Date | headline | pdfPath | Sequence | Template | Type
+ * Columns: Category | Scrape Date | Notice Date | headline | pdfPath | Sequence | Template | Type | Hash ID
  */
+import { hashNotice } from '../lib/state.js';
 
 /**
  * Decode common HTML entities (e.g. &#038;, &#8216;, &amp;) into clean text.
@@ -91,7 +92,7 @@ export function normalizeNotice(raw, baseUrl = '') {
     return null;
   }
 
-  return {
+  const row = {
     Category: category,
     'Scrape Date': raw.scrapeDate || formatScrapeDate(new Date()),
     'Notice Date': formatNoticeDate(raw.noticeDate),
@@ -101,4 +102,6 @@ export function normalizeNotice(raw, baseUrl = '') {
     Template: raw.template ?? '',
     Type: raw.type ?? 'Processed',
   };
+  row['Hash ID'] = raw.hashId || hashNotice(row);
+  return row;
 }

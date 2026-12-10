@@ -4,7 +4,7 @@ Isolated, schema-driven pipeline for scraping **official government, commission,
 
 ## Target Output Schema (`Official Tracker format`)
 
-Every extracted notice is normalized and validated to match the 8-column Google Sheet schema:
+Every extracted notice is normalized and validated to match the 9-column Google Sheet schema:
 
 | Column | Type | Description |
 |---|---|---|
@@ -16,6 +16,7 @@ Every extracted notice is normalized and validated to match the 8-column Google 
 | `Sequence` | string / number | Optional ordering sequence |
 | `Template` | string | Optional template identifier |
 | `Type` | string | Processing status (e.g. `Processed`) |
+| `Hash ID` | string (16-char hex) | Deterministic SHA-256 hash of `pdfPath` for deduplication & verification |
 
 ## Architecture (3-Tier Official Portal Strategy)
 

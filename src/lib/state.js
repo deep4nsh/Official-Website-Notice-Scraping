@@ -4,9 +4,19 @@ import crypto from 'node:crypto';
 
 const DEFAULT_STATE_PATH = path.resolve('state/seen_hashes.json');
 
+export function normalizePdfKey(pdfPath) {
+  try {
+    const u = new URL(String(pdfPath || '').trim());
+    u.hash = '';
+    return u.toString().toLowerCase();
+  } catch {
+    return String(pdfPath || '').trim().toLowerCase();
+  }
+}
+
 export function hashNotice(notice) {
-  const key = `${notice.Category}|${notice.pdfPath}|${notice.headline}`.toLowerCase();
-  return crypto.createHash('sha256').update(key).digest('hex');
+  const key = normalizePdfKey(notice.pdfPath) || `${notice.Category}|${notice.headline}`.toLowerCase();
+  return crypto.createHash('sha256').update(key).digest('hex').slice(0, 16);
 }
 
 export async function loadSeenSet(statePath = DEFAULT_STATE_PATH) {

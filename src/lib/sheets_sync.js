@@ -18,6 +18,7 @@ function toRowArray(n) {
     n.Sequence ?? '',
     n.Template ?? '',
     n.Type ?? 'Processed',
+    n['Hash ID'] ?? '',
   ];
 }
 
@@ -66,7 +67,7 @@ async function getServiceAccountToken(sa) {
 async function appendViaServiceAccount(rows, spreadsheetId, sheetName, saJson) {
   const sa = JSON.parse(saJson);
   const token = await getServiceAccountToken(sa);
-  const range = encodeURIComponent(`${sheetName}!A:H`);
+  const range = encodeURIComponent(`${sheetName}!A:I`);
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
 
   for (let i = 0; i < rows.length; i += BATCH_SIZE) {
@@ -113,7 +114,7 @@ async function appendViaGsheetsCli(rows, spreadsheetId, sheetName) {
       'mutate',
       'append',
       spreadsheetId,
-      `${sheetName}!A:H`,
+      `${sheetName}!A:I`,
       batchArg,
     ]);
   }
