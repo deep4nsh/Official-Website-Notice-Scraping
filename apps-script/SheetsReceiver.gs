@@ -3,8 +3,8 @@
  * Deploy as Web App (Execute as: Me, Who has access: Anyone) and set
  * SHEETS_WEBHOOK_URL in GitHub Actions / .env if not using a Service Account.
  */
-const SPREADSHEET_ID = 'YOUR_SPREADSHEET_ID';
-const SHEET_NAME = 'Sheet1';
+const RECEIVER_SPREADSHEET_ID = 'YOUR_SPREADSHEET_ID';
+const RECEIVER_SHEET_NAME = 'Sheet1';
 
 function doPost(e) {
   try {
@@ -18,8 +18,8 @@ function doPost(e) {
     const lock = LockService.getScriptLock();
     lock.waitLock(25000);
     try {
-      const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-      const sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
+      const ss = SpreadsheetApp.openById(RECEIVER_SPREADSHEET_ID);
+      const sheet = ss.getSheetByName(RECEIVER_SHEET_NAME) || ss.getSheets()[0];
       const startRow = sheet.getLastRow() + 1;
       const range = sheet.getRange(startRow, 1, rows.length, rows[0].length);
       range.setValues(rows);
