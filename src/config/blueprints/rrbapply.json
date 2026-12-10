@@ -1,0 +1,27 @@
+{
+  "id": "rrbapply",
+  "category": "RRB Apply",
+  "group": "central",
+  "baseUrl": "https://www.rrbapply.gov.in/",
+  "finalUrl": "https://www.rrbapply.gov.in/#/auth/landing",
+  "fetchTier": "browser",
+  "tech": "JS_SPA",
+  "paths": {
+    "notices": [],
+    "recruitments": [],
+    "results": [],
+    "admitCards": [],
+    "answerKeys": []
+  },
+  "schema": {
+    "bestContainer": "ul li",
+    "pdfCount": 45,
+    "totalLinks": 84,
+    "xhrEndpoints": [
+      "https://api.recruitmentrrb.in/api/Advertisement/WhatsNew"
+    ],
+    "customSchema": null
+  },
+  "discoveredAt": "2026-12-10T13:22:55.140Z",
+  "status": "OK"
+}

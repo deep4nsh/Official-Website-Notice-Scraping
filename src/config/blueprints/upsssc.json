@@ -1,0 +1,39 @@
+{
+  "id": "upsssc",
+  "category": "UPSSSC",
+  "group": "psc_law",
+  "baseUrl": "https://upsssc.gov.in/",
+  "finalUrl": "https://upsssc.gov.in/",
+  "fetchTier": "http",
+  "tech": "ASP.NET",
+  "paths": {
+    "notices": [
+      "https://upsssc.gov.in/AllNotifications.aspx"
+    ],
+    "recruitments": [
+      "https://upsssc.gov.in/Online_App/Post_Wise_ID_ECF.aspx?ID=ECF",
+      "https://upsssc.gov.in/Online_App/Post_Wise_ID_ECF.aspx?ID=IDF"
+    ],
+    "results": [
+      "https://upsssc.gov.in/ResultsDire.aspx"
+    ],
+    "admitCards": [
+      "https://upsssc.gov.in/upssscadmitcard/admitCard.aspx?ID=MAIN",
+      "https://upsssc.gov.in/upssscadmitcard/AdmitCard.aspx?ID=P",
+      "https://upsssc.gov.in/Online_App/AdmitCard.aspx?ID=MAIN",
+      "https://upsssc.gov.in/upssscadmitcard/admitCard.aspx?ID=INTRIM"
+    ],
+    "answerKeys": [
+      "https://upsssc.gov.in/Online_App/Syllabus_PostWise.aspx?ID=902"
+    ]
+  },
+  "schema": {
+    "bestContainer": "ul li",
+    "pdfCount": 1,
+    "totalLinks": 101,
+    "xhrEndpoints": [],
+    "customSchema": null
+  },
+  "discoveredAt": "2026-12-10T13:22:30.384Z",
+  "status": "OK"
+}

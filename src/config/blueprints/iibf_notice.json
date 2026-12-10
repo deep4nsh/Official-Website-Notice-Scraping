@@ -1,0 +1,33 @@
+{
+  "id": "iibf_notice",
+  "category": "JAIIB / CAIIB (IIBF Notice)",
+  "group": "banking_prof",
+  "baseUrl": "https://iibf.org.in/exam_notice",
+  "finalUrl": "https://iibf.org.in/exam-notice",
+  "fetchTier": "http",
+  "tech": "StaticHTML",
+  "paths": {
+    "notices": [
+      "https://iibf.org.in/pages/admit-letter-notice"
+    ],
+    "recruitments": [
+      "https://iibf.org.in/career"
+    ],
+    "results": [
+      "https://iibf.org.in/pages/bcbf-provisional-scorecard",
+      "https://iibf.org.in/result-cbt",
+      "https://iibf.org.in/pages/dra-provisional-scorecard"
+    ],
+    "admitCards": [],
+    "answerKeys": []
+  },
+  "schema": {
+    "bestContainer": "ul li",
+    "pdfCount": 9,
+    "totalLinks": 117,
+    "xhrEndpoints": [],
+    "customSchema": null
+  },
+  "discoveredAt": "2026-12-10T13:22:36.849Z",
+  "status": "OK"
+}

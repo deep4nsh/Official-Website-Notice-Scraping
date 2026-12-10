@@ -1,0 +1,28 @@
+{
+  "id": "bieap",
+  "category": "AP Inter Board (BIEAP)",
+  "group": "boards",
+  "baseUrl": "https://bie.ap.gov.in/",
+  "finalUrl": "https://bie.ap.gov.in/",
+  "fetchTier": "browser",
+  "tech": "StaticHTML",
+  "paths": {
+    "notices": [],
+    "recruitments": [],
+    "results": [],
+    "admitCards": [],
+    "answerKeys": []
+  },
+  "schema": {
+    "bestContainer": "a[href*=\".pdf\"]",
+    "pdfCount": 3,
+    "totalLinks": 26,
+    "xhrEndpoints": [
+      "https://bieapi.apcfss.in/apbie/header-services/getlatestupdates",
+      "https://bieapi.apcfss.in/apbie/header-services/getcirculars"
+    ],
+    "customSchema": null
+  },
+  "discoveredAt": "2026-12-10T13:23:15.368Z",
+  "status": "OK"
+}

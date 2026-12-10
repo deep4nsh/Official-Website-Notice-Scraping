@@ -8,8 +8,17 @@ import { evaluateHealthAndAlert } from './lib/alerts.js';
 import { syncNoticesToSheet } from './lib/sheets_sync.js';
 
 const PORTALS_PATH = path.resolve('src/config/portals.json');
+const BLUEPRINTS_DIR = path.resolve('src/config/blueprints');
 const HTTP_CONCURRENCY = 15;
 const BROWSER_CONCURRENCY = 6;
+
+async function loadBlueprint(id) {
+  try {
+    return JSON.parse(await fs.readFile(path.join(BLUEPRINTS_DIR, `${id}.json`), 'utf8'));
+  } catch {
+    return null;
+  }
+}
 
 async function runPool(items, concurrency, fn) {
   const results = new Array(items.length);
@@ -67,8 +76,21 @@ async function runGroup(groupName, portals, options) {
       return;
     }
     try {
+      const bp = await loadBlueprint(portal.id);
+      if (bp?.schema?.customSchema && !portal.schema) {
+        portal.schema = bp.schema.customSchema;
+      }
       const adapter = CUSTOM_ADAPTERS[portal.id] || scrapeHtmlPortal;
-      const items = await adapter(portal);
+      let items = await adapter(portal);
+      if (items.length < 3 && bp && !CUSTOM_ADAPTERS[portal.id]) {
+        const extraUrls = [...(bp.paths?.notices || []).slice(0, 1), ...(bp.paths?.recruitments || []).slice(0, 1)].filter(
+          (u) => u && u !== portal.url
+        );
+        if (extraUrls.length > 0) {
+          const extraItems = await scrapeHtmlPortal({ ...portal, noticeUrls: extraUrls });
+          items = [...items, ...extraItems];
+        }
+      }
       const ms = Date.now() - start;
       if (items.length === 0 && !skipBrowser) {
         browserQueue.push(portal);

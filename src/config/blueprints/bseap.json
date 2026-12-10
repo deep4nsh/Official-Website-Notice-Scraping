@@ -1,0 +1,33 @@
+{
+  "id": "bseap",
+  "category": "AP SSC Board (BSEAP)",
+  "group": "boards",
+  "baseUrl": "https://bse.ap.gov.in/",
+  "finalUrl": "https://bse.ap.gov.in/",
+  "fetchTier": "http",
+  "tech": "ASP.NET",
+  "paths": {
+    "notices": [
+      "https://bse.ap.gov.in/Notifications.aspx"
+    ],
+    "recruitments": [],
+    "results": [
+      "https://bse.ap.gov.in/sscrvrc/login.aspx",
+      "https://results.bse.ap.gov.in/",
+      "https://www.bse.ap.gov.in/sscadmttsix/Account/Login.aspx",
+      "https://bse.ap.gov.in/sscadmttfy/account/login.aspx",
+      "https://bse.ap.gov.in/SSCRESJUNTFY/"
+    ],
+    "admitCards": [],
+    "answerKeys": []
+  },
+  "schema": {
+    "bestContainer": "a[href*=\".pdf\"]",
+    "pdfCount": 144,
+    "totalLinks": 441,
+    "xhrEndpoints": [],
+    "customSchema": null
+  },
+  "discoveredAt": "2026-12-10T13:22:43.288Z",
+  "status": "OK"
+}

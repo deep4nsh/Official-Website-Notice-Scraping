@@ -1,0 +1,34 @@
+{
+  "id": "bihar_vidhan",
+  "category": "Bihar Vidhan Parishad",
+  "group": "psc_law",
+  "baseUrl": "https://vidhanparishad.bihar.gov.in/",
+  "finalUrl": "https://vidhanparishad.bihar.gov.in/",
+  "fetchTier": "http",
+  "tech": "ASP.NET",
+  "paths": {
+    "notices": [
+      "https://vidhanparishad.bihar.gov.in/question-short-list",
+      "https://vidhanparishad.bihar.gov.in/noticesboardbycategory?categoryId=1",
+      "https://vidhanparishad.bihar.gov.in/archive-notice-board?categoryId=1"
+    ],
+    "recruitments": [
+      "https://vidhanparishad.bihar.gov.in/noticesboardbysubcategory?subcategoryId=1",
+      "https://vidhanparishad.bihar.gov.in/recruitment-contact"
+    ],
+    "results": [
+      "https://vidhanparishad.bihar.gov.in/noticesboardbysubcategory?subcategoryId=5"
+    ],
+    "admitCards": [],
+    "answerKeys": []
+  },
+  "schema": {
+    "bestContainer": "ul li",
+    "pdfCount": 125,
+    "totalLinks": 350,
+    "xhrEndpoints": [],
+    "customSchema": null
+  },
+  "discoveredAt": "2026-12-10T13:22:34.920Z",
+  "status": "OK"
+}

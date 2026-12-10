@@ -1,0 +1,32 @@
+{
+  "id": "uppbpb",
+  "category": "UP Police (UPPBPB)",
+  "group": "psc_law",
+  "baseUrl": "https://uppbpb.gov.in/",
+  "finalUrl": "https://uppbpb.gov.in/",
+  "fetchTier": "http",
+  "tech": "ASP.NET",
+  "paths": {
+    "notices": [
+      "https://uppbpb.gov.in/Home/Notice"
+    ],
+    "recruitments": [
+      "https://uppbpb.gov.in/Home/DirectRecruitment",
+      "https://uppbpb.gov.in/Home/Manual"
+    ],
+    "results": [
+      "https://uppbpb.gov.in/Home/Result"
+    ],
+    "admitCards": [],
+    "answerKeys": []
+  },
+  "schema": {
+    "bestContainer": "a[href*=\".pdf\"]",
+    "pdfCount": 5,
+    "totalLinks": 78,
+    "xhrEndpoints": [],
+    "customSchema": null
+  },
+  "discoveredAt": "2026-12-10T13:22:34.274Z",
+  "status": "OK"
+}

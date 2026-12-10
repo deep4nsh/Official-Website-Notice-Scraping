@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import * as cheerio from 'cheerio';
-import { fetchText, requestRaw } from '../lib/http.js';
+import { fetchJson, fetchText, requestRaw } from '../lib/http.js';
 import { normalizeNotice } from '../schema/notice.js';
 
 const MPSC_SECRET_KEY = "S300cr3t!@#Key$%^&*()_+[]{}|;':,.<>?/~`";
@@ -105,7 +105,34 @@ export async function scrapeBpsc(portal) {
   return items.slice(0, 40);
 }
 
+export async function scrapeSsc(portal) {
+  const apiUrl =
+    'https://ssc.gov.in/api/general-website/portal/notice-boards?page=1&limit=20&contentType=notice-boards&key=createdAt&order=DESC&isAttachment=true&language=english&attributes=id,headline,examId,contentType,redirectUrl,startDate,endDate,language,createdAt';
+  const { data } = await fetchJson(apiUrl);
+  const rows = Array.isArray(data?.data) ? data.data : Array.isArray(data) ? data : [];
+  const results = [];
+  for (const item of rows) {
+    const headline = item.headline || item.title || '';
+    const rawPath = item.redirectUrl || item.attachmentUrl || item.filePath || (item.attachments?.[0]?.path) || 'https://ssc.gov.in/for-candidates/notice-board';
+    const pdfPath = rawPath.startsWith('http')
+      ? rawPath
+      : `https://ssc.gov.in/api/attachment/${rawPath.replace(/^\/+/, '')}`;
+    const row = normalizeNotice(
+      {
+        category: portal.category,
+        headline,
+        pdfPath,
+        noticeDate: item.startDate || item.createdAt || '',
+      },
+      portal.url
+    );
+    if (row) results.push(row);
+  }
+  return results;
+}
+
 export const CUSTOM_ADAPTERS = {
   mpsc: scrapeMpsc,
   bpsc: scrapeBpsc,
+  ssc: scrapeSsc,
 };

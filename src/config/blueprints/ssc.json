@@ -1,0 +1,39 @@
+{
+  "id": "ssc",
+  "category": "SSC",
+  "group": "central",
+  "baseUrl": "https://ssc.gov.in/",
+  "finalUrl": "https://ssc.gov.in/",
+  "fetchTier": "browser",
+  "tech": "JS_SPA",
+  "paths": {
+    "notices": [],
+    "recruitments": [
+      "https://ssc.gov.in/for-candidates/tentative-vacancy"
+    ],
+    "results": [],
+    "admitCards": [],
+    "answerKeys": [
+      "https://ssc.gov.in/for-candidates/previous-year-question-paper"
+    ]
+  },
+  "schema": {
+    "bestContainer": "marquee a",
+    "pdfCount": 1,
+    "totalLinks": 31,
+    "xhrEndpoints": [
+      "https://ssc.gov.in/api/admin/5.1/allExams",
+      "https://ssc.gov.in/api/general-website/portal//lastUpdates",
+      "https://ssc.gov.in/api/general-website/statistics/visitor-count",
+      "https://ssc.gov.in/api/general-website/portal/records?page=1&limit=10&contentType=browse-exam&key=createdAt&order=DESC&isPaginationRequired=false&isAttachment=true&language=english&attributes=id,headline,examId,contentType,startDate,endDate,language,createdAt",
+      "https://ssc.gov.in/api/general-website/portal/records?page=1&limit=10&contentType=ribbons&key=createdAt&order=DESC&isAttachment=false&language=english&attributes=id,headline,examId,contentType,redirectUrl,startDate,endDate,language,createdAt",
+      "https://ssc.gov.in/api/general-website/portal/notice-boards?page=1&limit=10&contentType=notice-boards&key=createdAt&order=DESC&isAttachment=true&language=english&attributes=id,headline,examId,contentType,redirectUrl,startDate,endDate,language,createdAt",
+      "https://ssc.gov.in/api/general-website/portal/ssc-calendar?page=1&limit=10&contentType=ssc-calendar&key=startDate&order=ASC&isAttachment=true&isPaginationRequired=false&language=english&attributes=id,headline,examId,examYear,desc,content,contentType,startDate,endDate,language,createdAt&year=2026",
+      "https://ssc.gov.in/api/general-website/portal/records?page=1&limit=10&contentType=browse-exam&key=createdAt&isPaginationRequired=false&order=DESC&isAttachment=true&attributes=id,headline,examId,contentType,startDate,endDate,language,createdAt&language=english",
+      "https://ssc.gov.in/api/general-website/faq/records?page=1&limit=10&order=DESC&language=english&showInHome=true&attributes=id,question,answer,startDate,endDate,language,showInHome,tags"
+    ],
+    "customSchema": null
+  },
+  "discoveredAt": "2026-12-10T13:22:55.918Z",
+  "status": "OK"
+}

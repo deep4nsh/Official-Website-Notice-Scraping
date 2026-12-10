@@ -1,0 +1,30 @@
+{
+  "id": "up_legis",
+  "category": "UP Vidhan Sabha",
+  "group": "psc_law",
+  "baseUrl": "https://uplegisassembly.gov.in/",
+  "finalUrl": "https://uplegisassembly.gov.in/",
+  "fetchTier": "browser",
+  "tech": "JS_SPA",
+  "paths": {
+    "notices": [],
+    "recruitments": [],
+    "results": [],
+    "admitCards": [],
+    "answerKeys": []
+  },
+  "schema": {
+    "bestContainer": "table tbody tr",
+    "pdfCount": 6,
+    "totalLinks": 510,
+    "xhrEndpoints": [
+      "https://uplegisassembly.gov.in/angular.asmx/show_Latest_Agenda",
+      "https://uplegisassembly.gov.in/angular.asmx/show_Notices",
+      "https://uplegisassembly.gov.in/angular.asmx/show_Latest_Proceedings",
+      "https://uplegisassembly.gov.in/angular.asmx/show_Events"
+    ],
+    "customSchema": null
+  },
+  "discoveredAt": "2026-12-10T13:23:15.354Z",
+  "status": "OK"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "rpsc",
+  "category": "RPSC",
+  "group": "psc_law",
+  "baseUrl": "https://rpsc.rajasthan.gov.in/",
+  "finalUrl": "https://rpsc.rajasthan.gov.in/",
+  "fetchTier": "http",
+  "tech": "ASP.NET",
+  "paths": {
+    "notices": [],
+    "recruitments": [
+      "https://rpsc.rajasthan.gov.in/viewcommon?Slice=RA",
+      "https://rpsc.rajasthan.gov.in/cbrt",
+      "https://rpsc.rajasthan.gov.in/applyonline",
+      "https://rpsc.rajasthan.gov.in/viewcommon?Slice=EL&LinkType=I"
+    ],
+    "results": [
+      "https://rpsc.rajasthan.gov.in/viewcommon?Slice=RL"
+    ],
+    "admitCards": [],
+    "answerKeys": []
+  },
+  "schema": {
+    "bestContainer": "a[href*=\".pdf\"]",
+    "pdfCount": 313,
+    "totalLinks": 441,
+    "xhrEndpoints": [],
+    "customSchema": null
+  },
+  "discoveredAt": "2026-12-10T13:22:29.688Z",
+  "status": "OK"
+}

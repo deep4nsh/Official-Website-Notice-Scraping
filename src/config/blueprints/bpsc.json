@@ -1,0 +1,30 @@
+{
+  "id": "bpsc",
+  "category": "BPSC",
+  "group": "psc_law",
+  "baseUrl": "https://bpsc.bihar.gov.in/",
+  "finalUrl": "https://bpsc.bihar.gov.in/",
+  "fetchTier": "http",
+  "tech": "CustomAPI",
+  "paths": {
+    "notices": [
+      "https://bpsc.bihar.gov.in/tender-notices/",
+      "https://bpsc.bihar.gov.in/whats-new/"
+    ],
+    "recruitments": [
+      "https://bpsc.bihar.gov.in/advertisement/"
+    ],
+    "results": [],
+    "admitCards": [],
+    "answerKeys": []
+  },
+  "schema": {
+    "bestContainer": "ul li",
+    "pdfCount": 15,
+    "totalLinks": 122,
+    "xhrEndpoints": [],
+    "customSchema": null
+  },
+  "discoveredAt": "2026-12-10T13:22:25.591Z",
+  "status": "OK"
+}

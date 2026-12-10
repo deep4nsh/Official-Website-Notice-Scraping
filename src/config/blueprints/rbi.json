@@ -1,0 +1,33 @@
+{
+  "id": "rbi",
+  "category": "Banking (RBI)",
+  "group": "banking_prof",
+  "baseUrl": "https://rbi.org.in/",
+  "finalUrl": "https://rbi.org.in/",
+  "fetchTier": "http",
+  "tech": "ASP.NET",
+  "paths": {
+    "notices": [
+      "https://rbi.org.in/Scripts/NotificationUser.aspx",
+      "https://rbi.org.in/Scripts/BS_ViewMasterCirculardetails.aspx",
+      "https://rbi.org.in/Scripts/DraftNotificationsGuildelines.aspx",
+      "https://rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx",
+      "https://rbi.org.in/Scripts/BS_ViewListofstandalonecirculars.aspx"
+    ],
+    "recruitments": [
+      "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx"
+    ],
+    "results": [],
+    "admitCards": [],
+    "answerKeys": []
+  },
+  "schema": {
+    "bestContainer": "a[href*=\".pdf\"]",
+    "pdfCount": 4,
+    "totalLinks": 393,
+    "xhrEndpoints": [],
+    "customSchema": null
+  },
+  "discoveredAt": "2026-12-10T13:22:31.117Z",
+  "status": "OK"
+}
