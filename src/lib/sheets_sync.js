@@ -4,7 +4,7 @@ import { promisify } from 'node:util';
 import { requestRaw } from './http.js';
 
 const execFileAsync = promisify(execFile);
-const DEFAULT_SPREADSHEET_ID = '1YPij4_ByCyKwwPvYY2vRJ88vZno2SWosIaLssIlHr1I';
+const DEFAULT_SPREADSHEET_ID = '1Svi75eGhoj0FuvrMWcdvELET6EcfUDq2yjAxOHuQw6E';
 const DEFAULT_SHEET_NAME = 'Sheet1';
 const BATCH_SIZE = 500;
 

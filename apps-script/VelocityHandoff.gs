@@ -3,7 +3,7 @@
  * Runs on a time-driven trigger (e.g. every 15 minutes) directly inside Google Sheets.
  * Deduplicates on Task ID (Col B) and Source Link (Col I) so no row is ever pushed twice.
  */
-const OFFICIAL_TRACKER_ID = '1YPij4_ByCyKwwPvYY2vRJ88vZno2SWosIaLssIlHr1I';
+const OFFICIAL_TRACKER_ID = '1Svi75eGhoj0FuvrMWcdvELET6EcfUDq2yjAxOHuQw6E';
 const VELOCITY_SHEET_ID = '1HcRzDEd3uUlFb-xeSUQoJCI0JkhPRN6f7HkQLoyzyrg';
 const SHEET_NAME = 'Sheet1';
 
@@ -73,6 +73,9 @@ function syncOfficialTrackerToVelocity() {
 
   if (toAppend.length > 0) {
     const startRow = dstSheet.getLastRow() + 1;
-    dstSheet.getRange(startRow, 1, toAppend.length, 9).setValues(toAppend);
+    const range = dstSheet.getRange(startRow, 1, toAppend.length, 9);
+    range.setValues(toAppend);
+    range.setBackground('#FFFFFF').setFontColor('#000000').setFontWeight('normal');
+    dstSheet.getRange(startRow, 1, toAppend.length, 1).setNumberFormat('yyyy-mm-dd');
   }
 }

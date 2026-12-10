@@ -5,7 +5,7 @@ import { requestRaw } from './lib/http.js';
 
 const execFileAsync = promisify(execFile);
 
-const OFFICIAL_TRACKER_ID = process.env.SPREADSHEET_ID || '1YPij4_ByCyKwwPvYY2vRJ88vZno2SWosIaLssIlHr1I';
+const OFFICIAL_TRACKER_ID = process.env.SPREADSHEET_ID || '1Svi75eGhoj0FuvrMWcdvELET6EcfUDq2yjAxOHuQw6E';
 const VELOCITY_SHEET_ID = process.env.VELOCITY_SHEET_ID || '1HcRzDEd3uUlFb-xeSUQoJCI0JkhPRN6f7HkQLoyzyrg';
 const SHEET_NAME = 'Sheet1';
 
