@@ -46,9 +46,9 @@ export async function scrapeMpsc(portal) {
   ]);
 
   const results = [];
-  for (const raw of [...announcements, ...advertisements]) {
+  for (const raw of [...announcements.slice(0, 15), ...advertisements.slice(0, 10)]) {
     const title = String(raw.descInEnglish || raw.descMr || raw.name || '').trim();
-    if (!title || title.length < 5) continue;
+    if (!title || title.length < 10) continue;
     const pdfPath = raw.id
       ? `https://mpsc.gov.in/web/api/v1/downloadFileImage/english/${raw.id}`
       : 'https://mpsc.gov.in/recent_announcements';
@@ -62,6 +62,7 @@ export async function scrapeMpsc(portal) {
       portal.url
     );
     if (row) results.push(row);
+    if (results.length >= 20) break;
   }
   return results;
 }

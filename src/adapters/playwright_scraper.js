@@ -57,7 +57,7 @@ export async function scrapeWithPlaywright(portal) {
       }
     }
 
-    return results.slice(0, 40);
+    return results.slice(0, 15);
   } finally {
     await context.close();
   }

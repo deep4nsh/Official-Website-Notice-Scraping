@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio';
 import { fetchText } from '../lib/http.js';
 import { normalizeNotice, resolveUrl } from '../schema/notice.js';
 
-const NOISE_LINK_TEXT = /^(home|about|contact|login|register|skip to|menu|read more|view all|click here|download|more|here|archive|back|next|prev|sitemap|faq|help|privacy|terms)$/i;
+const NOISE_LINK_TEXT = /^(home|about(\s+us)?|contact(\s+us)?|login|register|registration|skip to.*|menu|read more|view all|click here|download|more|here|archive|back|next|prev|sitemap|faq|help|privacy|terms|syllabus|exam\s*cities|eligibility(\s+for\s+exam)?|admit\s*card|result|results|career|careers|recruitment|circulars|notifications|notices|important\s*dates|apply\s*online|fee\s*structure|pattern|mock\s*test|previous\s*year.*|career\s*prospects)$/i;
 const NOTICE_KEYWORDS = /\b(notice|notification|result|admit|hall\s*ticket|answer\s*key|schedule|date\s*sheet|timetable|exam|recruitment|vacancy|advt|advertisement|circular|merit|counselling|counseling|registration|cut\s*off|score\s*card|corrigendum|addendum|announcement|bulletin|career|latest\s*update|important\s*date|admission|syllabus)\b/i;
 
 /**
@@ -52,7 +52,7 @@ export async function scrapeHtmlPortal(portal) {
     }
   }
 
-  return results.slice(0, 40);
+  return results.slice(0, 15);
 }
 
 export function extractFromHtml(body, finalUrl, portal, results, seenUrls) {
@@ -62,7 +62,11 @@ export function extractFromHtml(body, finalUrl, portal, results, seenUrls) {
   const pushItem = (headline, href, noticeDate = '') => {
     const cleanTitle = String(headline || '').replace(/\s+/g, ' ').trim();
     const absUrl = resolveUrl(href, finalUrl);
-    if (!cleanTitle || cleanTitle.length < 8 || NOISE_LINK_TEXT.test(cleanTitle)) return;
+    if (!cleanTitle || NOISE_LINK_TEXT.test(cleanTitle)) return;
+    const isPdf = /\.pdf(\?|$)/i.test(absUrl);
+    const hasYearOrNumber = /\b(202\d|\d{2}[\/\-]\d{2}|advt|no\.)\b/i.test(cleanTitle);
+    // Filter out short static menu labels unless it's a descriptive PDF or dated notice
+    if (cleanTitle.length < 18 && !(isPdf && cleanTitle.length >= 10 && hasYearOrNumber)) return;
     if (!absUrl || absUrl.startsWith('javascript:') || absUrl.startsWith('mailto:') || absUrl.endsWith('#')) return;
     if (seenUrls.has(absUrl + '|' + cleanTitle)) return;
     seenUrls.add(absUrl + '|' + cleanTitle);
