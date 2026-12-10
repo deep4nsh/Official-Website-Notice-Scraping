@@ -53,7 +53,11 @@ export function requestRaw(targetUrl, options = {}, redirectsLeft = 5) {
         if ([301, 302, 303, 307, 308].includes(status) && location && redirectsLeft > 0) {
           res.resume();
           const nextUrl = new URL(location, parsed).toString();
-          return requestRaw(nextUrl, options, redirectsLeft - 1).then(resolve, reject);
+          const shouldSwitchToGet = [301, 302, 303].includes(status) && method !== 'GET' && method !== 'HEAD';
+          const nextOptions = shouldSwitchToGet
+            ? { ...options, method: 'GET', body: undefined }
+            : options;
+          return requestRaw(nextUrl, nextOptions, redirectsLeft - 1).then(resolve, reject);
         }
 
         const chunks = [];

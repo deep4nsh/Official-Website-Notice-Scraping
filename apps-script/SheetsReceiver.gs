@@ -15,10 +15,18 @@ function doPost(e) {
         .setMimeType(ContentService.MimeType.JSON);
     }
 
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    const sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
-    const startRow = sheet.getLastRow() + 1;
-    sheet.getRange(startRow, 1, rows.length, rows[0].length).setValues(rows);
+    const lock = LockService.getScriptLock();
+    lock.waitLock(25000);
+    try {
+      const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+      const sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
+      const startRow = sheet.getLastRow() + 1;
+      const range = sheet.getRange(startRow, 1, rows.length, rows[0].length);
+      range.setValues(rows);
+      range.setBackground('#FFFFFF').setFontColor('#000000').setFontWeight('normal');
+    } finally {
+      lock.releaseLock();
+    }
 
     return ContentService.createTextOutput(JSON.stringify({ ok: true, appended: rows.length }))
       .setMimeType(ContentService.MimeType.JSON);
