@@ -3,7 +3,7 @@
  * Deploy as Web App (Execute as: Me, Who has access: Anyone) and set
  * SHEETS_WEBHOOK_URL in GitHub Actions / .env if not using a Service Account.
  */
-const SPREADSHEET_ID = '1Svi75eGhoj0FuvrMWcdvELET6EcfUDq2yjAxOHuQw6E';
+const SPREADSHEET_ID = 'YOUR_SPREADSHEET_ID';
 const SHEET_NAME = 'Sheet1';
 
 function doPost(e) {

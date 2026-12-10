@@ -3,8 +3,8 @@
  * Runs on a time-driven trigger (e.g. every 15 minutes) directly inside Google Sheets.
  * Deduplicates on Task ID (Col B) and Source Link (Col I) so no row is ever pushed twice.
  */
-const OFFICIAL_TRACKER_ID = '1Svi75eGhoj0FuvrMWcdvELET6EcfUDq2yjAxOHuQw6E';
-const VELOCITY_SHEET_ID = '1HcRzDEd3uUlFb-xeSUQoJCI0JkhPRN6f7HkQLoyzyrg';
+const OFFICIAL_TRACKER_ID = 'YOUR_OFFICIAL_TRACKER_SHEET_ID';
+const VELOCITY_SHEET_ID = 'YOUR_VELOCITY_SHEET_ID';
 const SHEET_NAME = 'Sheet1';
 
 function classifyContentType_(headline) {

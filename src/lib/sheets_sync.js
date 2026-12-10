@@ -4,7 +4,6 @@ import { promisify } from 'node:util';
 import { requestRaw } from './http.js';
 
 const execFileAsync = promisify(execFile);
-const DEFAULT_SPREADSHEET_ID = '1Svi75eGhoj0FuvrMWcdvELET6EcfUDq2yjAxOHuQw6E';
 const DEFAULT_SHEET_NAME = 'Sheet1';
 const BATCH_SIZE = 500;
 
@@ -130,10 +129,11 @@ export async function syncNoticesToSheet(notices, options = {}) {
   }
 
   const rows = notices.map(toRowArray);
-  const spreadsheetId = process.env.SPREADSHEET_ID || DEFAULT_SPREADSHEET_ID;
+  const spreadsheetId = process.env.SPREADSHEET_ID || '';
   const sheetName = process.env.SHEET_NAME || DEFAULT_SHEET_NAME;
 
   if (process.env.GOOGLE_SERVICE_ACCOUNT_JSON) {
+    if (!spreadsheetId) throw new Error('SPREADSHEET_ID env var is required for Service Account sync');
     await appendViaServiceAccount(rows, spreadsheetId, sheetName, process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
     return { synced: rows.length, mode: 'SERVICE_ACCOUNT_API' };
   }
@@ -144,6 +144,7 @@ export async function syncNoticesToSheet(notices, options = {}) {
   }
 
   if (options.useCli || process.env.USE_GSHEETS_CLI === '1') {
+    if (!spreadsheetId) throw new Error('SPREADSHEET_ID env var is required for gsheets CLI sync');
     await appendViaGsheetsCli(rows, spreadsheetId, sheetName);
     return { synced: rows.length, mode: 'GSHEETS_CLI' };
   }

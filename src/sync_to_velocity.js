@@ -5,8 +5,8 @@ import { requestRaw } from './lib/http.js';
 
 const execFileAsync = promisify(execFile);
 
-const OFFICIAL_TRACKER_ID = process.env.SPREADSHEET_ID || '1Svi75eGhoj0FuvrMWcdvELET6EcfUDq2yjAxOHuQw6E';
-const VELOCITY_SHEET_ID = process.env.VELOCITY_SHEET_ID || '1HcRzDEd3uUlFb-xeSUQoJCI0JkhPRN6f7HkQLoyzyrg';
+const OFFICIAL_TRACKER_ID = process.env.SPREADSHEET_ID || '';
+const VELOCITY_SHEET_ID = process.env.VELOCITY_SHEET_ID || '';
 const SHEET_NAME = 'Sheet1';
 
 const CONTENT_TYPE_RULES = [
@@ -91,6 +91,9 @@ export function mapToVelocityRow(row) {
 }
 
 async function main() {
+  if (!OFFICIAL_TRACKER_ID || !VELOCITY_SHEET_ID) {
+    throw new Error('SPREADSHEET_ID and VELOCITY_SHEET_ID env vars are required.');
+  }
   const dryRun = process.argv.includes('--dry-run');
   const limitArg = process.argv.find((a) => a.startsWith('--limit='));
   const limit = limitArg ? Number(limitArg.split('=')[1]) : null;
