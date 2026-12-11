@@ -1,25 +1,5 @@
 [
   {
-    "id": "neet_nta",
-    "group": "central",
-    "category": "NEET",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 732
-  },
-  {
-    "id": "ssc",
-    "group": "central",
-    "category": "SSC",
-    "method": "TIER_1_CUSTOM",
-    "status": "OK",
-    "extracted": 10,
-    "newCount": 0,
-    "ms": 818
-  },
-  {
     "id": "jeemain_nta",
     "group": "central",
     "category": "JEE Main",
@@ -27,7 +7,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 932
+    "ms": 493
+  },
+  {
+    "id": "neet_nta",
+    "group": "central",
+    "category": "NEET",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 765
   },
   {
     "id": "mcc_ug",
@@ -37,7 +27,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1084
+    "ms": 876
   },
   {
     "id": "ugcnet_nta",
@@ -47,17 +37,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1254
+    "ms": 1016
   },
   {
-    "id": "csirnet_nta",
+    "id": "ssc",
     "group": "central",
-    "category": "CSIR NET",
-    "method": "TIER_2_HTML",
+    "category": "SSC",
+    "method": "TIER_1_CUSTOM",
     "status": "OK",
     "extracted": 10,
     "newCount": 0,
-    "ms": 1344
+    "ms": 1115
   },
   {
     "id": "gat_bet_nta",
@@ -67,7 +57,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1593
+    "ms": 1295
   },
   {
     "id": "cuet_pg_nta",
@@ -77,7 +67,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1698
+    "ms": 1305
+  },
+  {
+    "id": "csirnet_nta",
+    "group": "central",
+    "category": "CSIR NET",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 10,
+    "newCount": 0,
+    "ms": 1560
   },
   {
     "id": "nbe",
@@ -87,17 +87,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 2632
-  },
-  {
-    "id": "ctet",
-    "group": "central",
-    "category": "CTET",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 3809
+    "ms": 2636
   },
   {
     "id": "cuet_ug_nta",
@@ -107,7 +97,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 4012
+    "ms": 3827
+  },
+  {
+    "id": "ctet",
+    "group": "central",
+    "category": "CTET",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 4096
   },
   {
     "id": "indiancoastguard",
@@ -117,27 +117,7 @@
     "status": "OK",
     "extracted": 13,
     "newCount": 0,
-    "ms": 3030
-  },
-  {
-    "id": "aiimsexams_www",
-    "group": "central",
-    "category": "AIIMS (www)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 2,
-    "newCount": 0,
-    "ms": 3803
-  },
-  {
-    "id": "aiims_advt",
-    "group": "central",
-    "category": "AIIMS Advertisement",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 2,
-    "newCount": 0,
-    "ms": 4581
+    "ms": 3269
   },
   {
     "id": "aiimsexams",
@@ -147,17 +127,17 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 4587
+    "ms": 4855
   },
   {
-    "id": "afmc",
+    "id": "aiimsexams_www",
     "group": "central",
-    "category": "Defence (AFMC)",
+    "category": "AIIMS (www)",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 15,
+    "extracted": 2,
     "newCount": 0,
-    "ms": 3249
+    "ms": 4465
   },
   {
     "id": "ruhsraj",
@@ -167,7 +147,27 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 7376
+    "ms": 4559
+  },
+  {
+    "id": "afmc",
+    "group": "central",
+    "category": "Defence (AFMC)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 3745
+  },
+  {
+    "id": "aiims_advt",
+    "group": "central",
+    "category": "AIIMS Advertisement",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 2,
+    "newCount": 0,
+    "ms": 5307
   },
   {
     "id": "drdo",
@@ -178,7 +178,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: net::ERR_CONNECTION_REFUSED at https://www.drdo.gov.in/drdo/en\nCall log:\n  - navigating to \"https://www.drdo.gov.in/drdo/en\", waiting until \"domcontentloaded\"\n",
-    "ms": 3465
+    "ms": 3393
   },
   {
     "id": "jeeadv",
@@ -188,7 +188,7 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 6690
+    "ms": 6868
   },
   {
     "id": "afcat",
@@ -198,17 +198,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 7066
-  },
-  {
-    "id": "rrbapply",
-    "group": "central",
-    "category": "RRB Apply",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "EMPTY",
-    "extracted": 0,
-    "newCount": 0,
-    "ms": 7948
+    "ms": 7031
   },
   {
     "id": "agnipathvayu",
@@ -218,7 +208,17 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 4759
+    "ms": 3963
+  },
+  {
+    "id": "rrbapply",
+    "group": "central",
+    "category": "RRB Apply",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "EMPTY",
+    "extracted": 0,
+    "newCount": 0,
+    "ms": 8338
   },
   {
     "id": "territorialarmy",
@@ -228,7 +228,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 8867
+    "ms": 8457
   },
   {
     "id": "gpat_nta",
@@ -238,7 +238,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 13884
+    "ms": 13838
   },
   {
     "id": "rrb_indianrailways",
@@ -249,7 +249,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://rrb.indianrailways.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35031
+    "ms": 35034
   },
   {
     "id": "joinindianarmy",
@@ -260,7 +260,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://joinindianarmy.nic.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35030
+    "ms": 35028
   },
   {
     "id": "joinindiannavy",
