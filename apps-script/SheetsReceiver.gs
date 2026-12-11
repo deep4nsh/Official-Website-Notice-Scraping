@@ -20,8 +20,8 @@ function doPost(e) {
     try {
       const ss = SpreadsheetApp.openById(RECEIVER_SPREADSHEET_ID);
       const sheet = ss.getSheetByName(RECEIVER_SHEET_NAME) || ss.getSheets()[0];
-      const startRow = sheet.getLastRow() + 1;
-      const range = sheet.getRange(startRow, 1, rows.length, rows[0].length);
+      sheet.insertRowsBefore(2, rows.length);
+      const range = sheet.getRange(2, 1, rows.length, rows[0].length);
       range.setValues(rows);
       range.setBackground('#FFFFFF').setFontColor('#000000').setFontWeight('normal');
     } finally {

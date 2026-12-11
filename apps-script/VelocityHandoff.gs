@@ -72,10 +72,10 @@ function syncOfficialTrackerToVelocity() {
   }
 
   if (toAppend.length > 0) {
-    const startRow = dstSheet.getLastRow() + 1;
-    const range = dstSheet.getRange(startRow, 1, toAppend.length, 9);
+    dstSheet.insertRowsBefore(2, toAppend.length);
+    const range = dstSheet.getRange(2, 1, toAppend.length, 9);
     range.setValues(toAppend);
     range.setBackground('#FFFFFF').setFontColor('#000000').setFontWeight('normal');
-    dstSheet.getRange(startRow, 1, toAppend.length, 1).setNumberFormat('yyyy-mm-dd');
+    dstSheet.getRange(2, 1, toAppend.length, 1).setNumberFormat('yyyy-mm-dd');
   }
 }
