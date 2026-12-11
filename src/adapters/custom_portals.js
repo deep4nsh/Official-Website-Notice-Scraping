@@ -45,19 +45,26 @@ export async function scrapeMpsc(portal) {
     fetchMpscContent(8).catch(() => []),
   ]);
 
+  const tagged = [
+    ...announcements.slice(0, 15).map((r) => ({ ...r, _mid: 4 })),
+    ...advertisements.slice(0, 10).map((r) => ({ ...r, _mid: 8 })),
+  ];
+
   const results = [];
-  for (const raw of [...announcements.slice(0, 15), ...advertisements.slice(0, 10)]) {
+  for (const raw of tagged) {
     const title = String(raw.descInEnglish || raw.descMr || raw.name || '').trim();
     if (!title || title.length < 10) continue;
+    // MPSC's downloadFileImage endpoint requires custom CRC/Authorization headers (direct GET returns HTTP 400),
+    // so link to the public Angular page with ?id=<id> for unique Hash ID + browser-accessible 200 OK.
     const pdfPath = raw.id
-      ? `https://mpsc.gov.in/web/api/v1/downloadFileImage/english/${raw.id}`
+      ? `https://mpsc.gov.in/adv_notification/${raw._mid}?id=${raw.id}`
       : 'https://mpsc.gov.in/recent_announcements';
     const row = normalizeNotice(
       {
         category: portal.category,
         headline: title,
         pdfPath,
-        noticeDate: raw.fromDate || raw.createdDate || '',
+        noticeDate: raw.publicationDate || raw.issueDate || raw.fromDate || raw.createdDate || '',
       },
       portal.url
     );
