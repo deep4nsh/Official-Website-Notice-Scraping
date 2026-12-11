@@ -68,6 +68,16 @@ export function extractFromHtml(body, finalUrl, portal, results, seenUrls) {
     // Filter out short static menu labels unless it's a descriptive PDF or dated notice
     if (cleanTitle.length < 18 && !(isPdf && cleanTitle.length >= 10 && hasYearOrNumber)) return;
     if (!absUrl || absUrl.startsWith('javascript:') || absUrl.startsWith('mailto:') || absUrl.endsWith('#')) return;
+    // Reject bare homepage links, internal ports, and utility/login/complaint pages
+    try {
+      const u = new URL(absUrl);
+      const pNorm = u.pathname.replace(/\/+$/, '') || '/';
+      if (pNorm === '/' || /^\/(home|en|hi|index\.(html|php|aspx))$/i.test(pNorm)) return;
+      if (u.port && u.port !== '80' && u.port !== '443') return;
+      if (/\/(auth\/login|login|register|investor-complaint)|mynps\.nsdl\.com|cra\.kfintech\.com/i.test(absUrl)) return;
+    } catch {
+      return;
+    }
     if (seenUrls.has(absUrl + '|' + cleanTitle)) return;
     seenUrls.add(absUrl + '|' + cleanTitle);
 
