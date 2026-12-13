@@ -7,17 +7,7 @@
     "status": "OK",
     "extracted": 11,
     "newCount": 0,
-    "ms": 1168
-  },
-  {
-    "id": "rbi",
-    "group": "banking_prof",
-    "category": "Banking (RBI)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 1647
+    "ms": 981
   },
   {
     "id": "cfa",
@@ -27,7 +17,7 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 1742
+    "ms": 1115
   },
   {
     "id": "lic_careers",
@@ -37,27 +27,17 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 592
+    "ms": 329
   },
   {
-    "id": "icai",
+    "id": "rbi",
     "group": "banking_prof",
-    "category": "CA",
+    "category": "Banking (RBI)",
     "method": "TIER_2_HTML",
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 2445
-  },
-  {
-    "id": "ibps",
-    "group": "banking_prof",
-    "category": "Banking (IBPS)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 8,
-    "newCount": 0,
-    "ms": 2513
+    "ms": 1465
   },
   {
     "id": "pfrda",
@@ -67,7 +47,17 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 2851
+    "ms": 1821
+  },
+  {
+    "id": "icai",
+    "group": "banking_prof",
+    "category": "CA",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 2310
   },
   {
     "id": "canarabank",
@@ -77,27 +67,7 @@
     "status": "OK",
     "extracted": 17,
     "newCount": 0,
-    "ms": 3342
-  },
-  {
-    "id": "sebi",
-    "group": "banking_prof",
-    "category": "Regulatory (SEBI)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 16,
-    "newCount": 0,
-    "ms": 3672
-  },
-  {
-    "id": "iob_careers",
-    "group": "banking_prof",
-    "category": "Banking (IOB)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 4,
-    "newCount": 0,
-    "ms": 3258
+    "ms": 2613
   },
   {
     "id": "iibf_home",
@@ -107,7 +77,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1445
+    "ms": 1457
   },
   {
     "id": "pnb_recruit",
@@ -117,7 +87,7 @@
     "status": "OK",
     "extracted": 14,
     "newCount": 0,
-    "ms": 4234
+    "ms": 3317
   },
   {
     "id": "iibf_notice",
@@ -127,7 +97,17 @@
     "status": "OK",
     "extracted": 12,
     "newCount": 0,
-    "ms": 1611
+    "ms": 1780
+  },
+  {
+    "id": "sebi",
+    "group": "banking_prof",
+    "category": "Regulatory (SEBI)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 16,
+    "newCount": 0,
+    "ms": 3680
   },
   {
     "id": "sidbi",
@@ -137,17 +117,7 @@
     "status": "OK",
     "extracted": 4,
     "newCount": 0,
-    "ms": 4834
-  },
-  {
-    "id": "unionbank",
-    "group": "banking_prof",
-    "category": "Banking (Union Bank)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 6189
+    "ms": 4034
   },
   {
     "id": "centralbank",
@@ -157,7 +127,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 5988
+    "ms": 4461
+  },
+  {
+    "id": "unionbank",
+    "group": "banking_prof",
+    "category": "Banking (Union Bank)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 6178
   },
   {
     "id": "irdai",
@@ -167,7 +147,7 @@
     "status": "OK",
     "extracted": 4,
     "newCount": 0,
-    "ms": 7438
+    "ms": 6568
   },
   {
     "id": "bob_career",
@@ -177,7 +157,28 @@
     "status": "OK",
     "extracted": 4,
     "newCount": 0,
-    "ms": 13677
+    "ms": 24104
+  },
+  {
+    "id": "newindia_career",
+    "group": "banking_prof",
+    "category": "Insurance (NIACL)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 89011
+  },
+  {
+    "id": "ibps",
+    "group": "banking_prof",
+    "category": "Banking (IBPS)",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: net::ERR_CONNECTION_RESET at https://www.ibps.in/\nCall log:\n  - navigating to \"https://www.ibps.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 2993
   },
   {
     "id": "uiic_recruit",
@@ -187,7 +188,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 6259
+    "ms": 4034
   },
   {
     "id": "boi_career",
@@ -197,7 +198,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 13107
+    "ms": 12705
   },
   {
     "id": "icsi",
@@ -207,7 +208,7 @@
     "status": "OK",
     "extracted": 7,
     "newCount": 0,
-    "ms": 15333
+    "ms": 14920
   },
   {
     "id": "sbi_careers",
@@ -217,7 +218,7 @@
     "status": "OK",
     "extracted": 4,
     "newCount": 0,
-    "ms": 18536
+    "ms": 18387
   },
   {
     "id": "indianbank",
@@ -227,7 +228,18 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 19038
+    "ms": 19369
+  },
+  {
+    "id": "iob_careers",
+    "group": "banking_prof",
+    "category": "Banking (IOB)",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.iob.bank.in/en/\", waiting until \"domcontentloaded\"\n",
+    "ms": 36959
   },
   {
     "id": "nabard",
@@ -238,7 +250,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.nabard.org/\", waiting until \"domcontentloaded\"\n",
-    "ms": 37372
+    "ms": 35061
   },
   {
     "id": "nicl_recruit",
@@ -249,16 +261,6 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://nationalinsurance.nic.co.in/recruitment\", waiting until \"domcontentloaded\"\n",
-    "ms": 35051
-  },
-  {
-    "id": "newindia_career",
-    "group": "banking_prof",
-    "category": "Insurance (NIACL)",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 33079
+    "ms": 35062
   }
 ]
