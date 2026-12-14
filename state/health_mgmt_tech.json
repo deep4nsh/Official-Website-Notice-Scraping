@@ -7,27 +7,7 @@
     "status": "OK",
     "extracted": 9,
     "newCount": 0,
-    "ms": 964
-  },
-  {
-    "id": "ioqm",
-    "group": "mgmt_tech",
-    "category": "Olympiad (IOQM)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 10,
-    "newCount": 0,
-    "ms": 1306
-  },
-  {
-    "id": "sofworld",
-    "group": "mgmt_tech",
-    "category": "Olympiad (SOF)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 1665
+    "ms": 1173
   },
   {
     "id": "jam",
@@ -37,7 +17,27 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 1676
+    "ms": 1428
+  },
+  {
+    "id": "sofworld",
+    "group": "mgmt_tech",
+    "category": "Olympiad (SOF)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 1551
+  },
+  {
+    "id": "ioqm",
+    "group": "mgmt_tech",
+    "category": "Olympiad (IOQM)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 10,
+    "newCount": 0,
+    "ms": 1570
   },
   {
     "id": "nata",
@@ -47,7 +47,7 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 1793
+    "ms": 1886
   },
   {
     "id": "xatonline",
@@ -57,7 +57,7 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 2135
+    "ms": 2460
   },
   {
     "id": "uceed",
@@ -67,7 +67,7 @@
     "status": "OK",
     "extracted": 6,
     "newCount": 0,
-    "ms": 2408
+    "ms": 2586
   },
   {
     "id": "jipmat_nta",
@@ -77,7 +77,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1822
+    "ms": 1587
   },
   {
     "id": "idp_ielts",
@@ -87,7 +87,7 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 3056
+    "ms": 3140
   },
   {
     "id": "nmat",
@@ -97,17 +97,7 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 3088
-  },
-  {
-    "id": "mahacet",
-    "group": "mgmt_tech",
-    "category": "MHT-CET / MAH CET",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 3150
+    "ms": 3232
   },
   {
     "id": "nimcet",
@@ -117,7 +107,7 @@
     "status": "OK",
     "extracted": 6,
     "newCount": 0,
-    "ms": 3409
+    "ms": 3342
   },
   {
     "id": "snaptest",
@@ -127,7 +117,7 @@
     "status": "OK",
     "extracted": 4,
     "newCount": 0,
-    "ms": 3649
+    "ms": 3630
   },
   {
     "id": "nid",
@@ -137,7 +127,7 @@
     "status": "OK",
     "extracted": 12,
     "newCount": 0,
-    "ms": 4460
+    "ms": 4585
   },
   {
     "id": "gate2027",
@@ -147,17 +137,17 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 5282
+    "ms": 5638
   },
   {
-    "id": "nift",
+    "id": "mahacet",
     "group": "mgmt_tech",
-    "category": "NIFT",
+    "category": "MHT-CET / MAH CET",
     "method": "TIER_2_HTML",
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 6187
+    "ms": 5789
   },
   {
     "id": "gmat",
@@ -167,7 +157,7 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 8038
+    "ms": 12527
   },
   {
     "id": "iimcat",
@@ -177,7 +167,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 15694
+    "ms": 15609
   },
   {
     "id": "ouat",
@@ -188,6 +178,17 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://ouat.ac.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 36443
+    "ms": 36241
+  },
+  {
+    "id": "nift",
+    "group": "mgmt_tech",
+    "category": "NIFT",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://nift.ac.in/recruitment-rules\", waiting until \"domcontentloaded\"\n",
+    "ms": 36257
   }
 ]
