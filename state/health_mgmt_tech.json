@@ -7,7 +7,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1225
+    "ms": 1269
   },
   {
     "id": "ioqm",
@@ -17,37 +17,7 @@
     "status": "OK",
     "extracted": 10,
     "newCount": 0,
-    "ms": 1720
-  },
-  {
-    "id": "nata",
-    "group": "mgmt_tech",
-    "category": "NATA",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 2,
-    "newCount": 0,
-    "ms": 1844
-  },
-  {
-    "id": "xatonline",
-    "group": "mgmt_tech",
-    "category": "MBA (XAT)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 3,
-    "newCount": 0,
-    "ms": 1897
-  },
-  {
-    "id": "jipmat_nta",
-    "group": "mgmt_tech",
-    "category": "IPMAT (JIPMAT)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 1491
+    "ms": 1524
   },
   {
     "id": "jam",
@@ -57,7 +27,7 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 2143
+    "ms": 1549
   },
   {
     "id": "idp_ielts",
@@ -67,17 +37,17 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 2170
+    "ms": 1956
   },
   {
-    "id": "nimcet",
+    "id": "jipmat_nta",
     "group": "mgmt_tech",
-    "category": "NIMCET",
+    "category": "IPMAT (JIPMAT)",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 6,
+    "extracted": 15,
     "newCount": 0,
-    "ms": 2263
+    "ms": 1391
   },
   {
     "id": "uceed",
@@ -87,17 +57,7 @@
     "status": "OK",
     "extracted": 6,
     "newCount": 0,
-    "ms": 2529
-  },
-  {
-    "id": "mahacet",
-    "group": "mgmt_tech",
-    "category": "MHT-CET / MAH CET",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 2628
+    "ms": 2243
   },
   {
     "id": "nmat",
@@ -107,7 +67,17 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 2865
+    "ms": 2722
+  },
+  {
+    "id": "mahacet",
+    "group": "mgmt_tech",
+    "category": "MHT-CET / MAH CET",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 2782
   },
   {
     "id": "snaptest",
@@ -117,17 +87,17 @@
     "status": "OK",
     "extracted": 4,
     "newCount": 0,
-    "ms": 3108
+    "ms": 3102
   },
   {
-    "id": "nid",
+    "id": "nimcet",
     "group": "mgmt_tech",
-    "category": "NID",
+    "category": "NIMCET",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 12,
+    "extracted": 6,
     "newCount": 0,
-    "ms": 3653
+    "ms": 3663
   },
   {
     "id": "nift",
@@ -137,7 +107,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 5241
+    "ms": 5439
   },
   {
     "id": "gate2027",
@@ -147,7 +117,37 @@
     "status": "OK",
     "extracted": 4,
     "newCount": 0,
-    "ms": 5824
+    "ms": 5871
+  },
+  {
+    "id": "xatonline",
+    "group": "mgmt_tech",
+    "category": "MBA (XAT)",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "EMPTY",
+    "extracted": 0,
+    "newCount": 0,
+    "ms": 5440
+  },
+  {
+    "id": "nata",
+    "group": "mgmt_tech",
+    "category": "NATA",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "EMPTY",
+    "extracted": 0,
+    "newCount": 0,
+    "ms": 5701
+  },
+  {
+    "id": "nid",
+    "group": "mgmt_tech",
+    "category": "NID",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "EMPTY",
+    "extracted": 0,
+    "newCount": 0,
+    "ms": 5844
   },
   {
     "id": "gmat",
@@ -157,7 +157,7 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 7484
+    "ms": 6914
   },
   {
     "id": "iimcat",
@@ -167,18 +167,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 8174
-  },
-  {
-    "id": "ouat",
-    "group": "mgmt_tech",
-    "category": "Agriculture (OUAT)",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://ouat.ac.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 37653
+    "ms": 8460
   },
   {
     "id": "iapt",
@@ -189,6 +178,17 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://iapt.org.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 37656
+    "ms": 37098
+  },
+  {
+    "id": "ouat",
+    "group": "mgmt_tech",
+    "category": "Agriculture (OUAT)",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://ouat.ac.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35030
   }
 ]
