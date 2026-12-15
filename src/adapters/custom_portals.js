@@ -122,6 +122,7 @@ export async function scrapeSsc(portal) {
   for (const item of rows) {
     const headline = item.headline || item.title || '';
     const rawPath = item.redirectUrl || item.attachmentUrl || item.filePath || (item.attachments?.[0]?.path) || 'https://ssc.gov.in/for-candidates/notice-board';
+    if (/QuestionPapers\/(console\.html|ssccmd\.html|passwd)/i.test(rawPath)) continue;
     const pdfPath = rawPath.startsWith('http')
       ? rawPath
       : `https://ssc.gov.in/api/attachment/${rawPath.replace(/^\/+/, '')}`;

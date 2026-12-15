@@ -74,10 +74,10 @@ export function extractFromHtml(body, finalUrl, portal, results, seenUrls) {
       const pNorm = u.pathname.replace(/\/+$/, '') || '/';
       if (pNorm === '/' || /^\/(home|en|hi|index\.(html|php|aspx))$/i.test(pNorm)) return;
       if (u.port && u.port !== '80' && u.port !== '443') return;
-      if (/\/(auth\/login|login|register|investor-complaint)|mynps\.nsdl\.com|cra\.kfintech\.com/i.test(absUrl)) return;
+      if (/\/(auth\/login|login|register|investor-complaint)|mynps\.nsdl\.com|mynps360direct\.nps-proteantech\.in|cra\.kfintech\.com|doListing=yes|cfainstitute\.org\/programs\/cfa-program\/career/i.test(absUrl)) return;
       // Reject generic listing/directory pages (e.g. /recruitment.html, /notices, /whats-new) unless they have a query ID or are a PDF
-      const isFileOrId = /\.(pdf|ashx|docx?)(\?|$)/i.test(absUrl) || /[?&](id|nid|advt|notice|file)=/i.test(u.search);
-      const isDirectoryHub = /\/(notices?|notifications?|circulars?|announcements?|whats[-_ ]?new|latest[-_ ]?news|recruitments?|careers?|results?|admit[-_ ]?cards?|answer[-_ ]?keys?|press[-_ ]?releases?|examinations?|bulletins?|archives?)(\.(html|php|aspx))?$/i.test(pNorm);
+      const isFileOrId = /\.(pdf|ashx|docx?|xlsx?)(\?|$)/i.test(absUrl) || /[?&](id|nid|advt|notice|file|documentId)=/i.test(u.search);
+      const isDirectoryHub = /\/(notices?|notifications?|circulars?|announcements?|whats[-_ ]?new|latest[-_ ]?news|recruitments?|recruitment[-_ ]?results([-_ ]?archive)?|download[-_ ]?notification|careers?|results?|admit[-_ ]?cards?|answer[-_ ]?keys?|press[-_ ]?releases?|examinations?|bulletins?|archives?)(\.(html|php|aspx))?$/i.test(pNorm);
       if (!isFileOrId && isDirectoryHub) return;
       if (/click\s*here/i.test(cleanTitle) && !isFileOrId) return;
     } catch {
