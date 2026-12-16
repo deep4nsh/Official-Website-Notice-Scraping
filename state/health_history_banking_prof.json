@@ -2,173 +2,181 @@
   "cfa": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "sebi": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "canarabank": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "irdai": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "pfrda": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "rbi": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "acca": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "unionbank": {
-    "consecutiveFailures": 0,
-    "lastStatus": "OK",
+    "consecutiveFailures": 1,
+    "lastStatus": "ERROR",
     "lastOkAt": "2026-12-16T12:32:43.627Z",
-    "everOk": true
+    "everOk": true,
+    "lastError": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.unionbankofindia.bank.in/en/home\", waiting until \"domcontentloaded\"\n",
+    "lastCheckedAt": "2026-12-16T12:38:15.374Z"
   },
   "lic_careers": {
-    "consecutiveFailures": 0,
-    "lastStatus": "OK",
+    "consecutiveFailures": 1,
+    "lastStatus": "ERROR",
     "lastOkAt": "2026-12-16T12:32:43.627Z",
-    "everOk": true
+    "everOk": true,
+    "lastError": "page.goto: net::ERR_TIMED_OUT at https://licindia.in/careers\nCall log:\n  - navigating to \"https://licindia.in/careers\", waiting until \"domcontentloaded\"\n",
+    "lastCheckedAt": "2026-12-16T12:38:15.374Z"
   },
   "sbi_careers": {
-    "consecutiveFailures": 252,
+    "consecutiveFailures": 253,
     "lastStatus": "EMPTY",
     "lastOkAt": "2026-12-15T12:17:38.425Z",
     "everOk": true,
     "lastError": "0 notices extracted",
-    "lastCheckedAt": "2026-12-16T12:32:43.627Z"
+    "lastCheckedAt": "2026-12-16T12:38:15.374Z"
   },
   "centralbank": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "nicl_recruit": {
-    "consecutiveFailures": 1454,
+    "consecutiveFailures": 1455,
     "lastStatus": "ERROR",
     "lastOkAt": "2026-12-08T19:17:09.908Z",
     "everOk": true,
     "lastError": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://nationalinsurance.nic.co.in/recruitment\", waiting until \"domcontentloaded\"\n",
-    "lastCheckedAt": "2026-12-16T12:32:43.627Z"
+    "lastCheckedAt": "2026-12-16T12:38:15.374Z"
   },
   "bob_career": {
-    "consecutiveFailures": 1,
+    "consecutiveFailures": 2,
     "lastStatus": "ERROR",
     "lastOkAt": "2026-12-16T12:27:26.558Z",
     "everOk": true,
     "lastError": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.bankofbaroda.in/career\", waiting until \"domcontentloaded\"\n",
-    "lastCheckedAt": "2026-12-16T12:32:43.627Z"
+    "lastCheckedAt": "2026-12-16T12:38:15.374Z"
   },
   "iob_careers": {
-    "consecutiveFailures": 17,
+    "consecutiveFailures": 18,
     "lastStatus": "ERROR",
     "lastOkAt": "2026-12-16T11:05:20.953Z",
     "everOk": true,
     "lastError": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.iob.bank.in/en/\", waiting until \"domcontentloaded\"\n",
-    "lastCheckedAt": "2026-12-16T12:32:43.627Z"
+    "lastCheckedAt": "2026-12-16T12:38:15.374Z"
   },
   "nabard": {
-    "consecutiveFailures": 1454,
+    "consecutiveFailures": 1455,
     "lastStatus": "ERROR",
     "lastOkAt": "2026-12-08T19:17:09.908Z",
     "everOk": true,
     "lastError": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.nabard.org/\", waiting until \"domcontentloaded\"\n",
-    "lastCheckedAt": "2026-12-16T12:32:43.627Z"
+    "lastCheckedAt": "2026-12-16T12:38:15.374Z"
   },
   "icai": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "iibf_home": {
-    "consecutiveFailures": 0,
-    "lastStatus": "OK",
+    "consecutiveFailures": 1,
+    "lastStatus": "EMPTY",
     "lastOkAt": "2026-12-16T12:32:43.627Z",
-    "everOk": true
+    "everOk": true,
+    "lastError": "0 notices extracted",
+    "lastCheckedAt": "2026-12-16T12:38:15.374Z"
   },
   "ibps": {
-    "consecutiveFailures": 538,
+    "consecutiveFailures": 539,
     "lastStatus": "ERROR",
     "lastOkAt": "2026-12-14T09:03:20.678Z",
     "everOk": true,
     "lastError": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.ibps.in/\", waiting until \"domcontentloaded\"\n",
-    "lastCheckedAt": "2026-12-16T12:32:43.627Z"
+    "lastCheckedAt": "2026-12-16T12:38:15.374Z"
   },
   "sidbi": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "iibf_notice": {
-    "consecutiveFailures": 0,
-    "lastStatus": "OK",
+    "consecutiveFailures": 1,
+    "lastStatus": "EMPTY",
     "lastOkAt": "2026-12-16T12:32:43.627Z",
-    "everOk": true
+    "everOk": true,
+    "lastError": "0 notices extracted",
+    "lastCheckedAt": "2026-12-16T12:38:15.374Z"
   },
   "pnb_recruit": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "newindia_career": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "icsi": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "boi_career": {
-    "consecutiveFailures": 1456,
+    "consecutiveFailures": 1457,
     "lastStatus": "EMPTY",
     "lastOkAt": null,
     "everOk": false,
     "lastError": "0 notices extracted",
-    "lastCheckedAt": "2026-12-16T12:32:43.627Z"
+    "lastCheckedAt": "2026-12-16T12:38:15.374Z"
   },
   "indianbank": {
     "consecutiveFailures": 0,
     "lastStatus": "OK",
-    "lastOkAt": "2026-12-16T12:32:43.627Z",
+    "lastOkAt": "2026-12-16T12:38:15.374Z",
     "everOk": true
   },
   "uiic_recruit": {
-    "consecutiveFailures": 1454,
+    "consecutiveFailures": 1455,
     "lastStatus": "EMPTY",
     "lastOkAt": "2026-12-08T19:17:09.908Z",
     "everOk": true,
     "lastError": "0 notices extracted",
-    "lastCheckedAt": "2026-12-16T12:32:43.627Z"
+    "lastCheckedAt": "2026-12-16T12:38:15.374Z"
   }
 }
