@@ -140,8 +140,76 @@ export async function scrapeSsc(portal) {
   return results;
 }
 
+export async function scrapePfrda(portal) {
+  const { body: html, finalUrl } = await fetchText(portal.url);
+  const $ = cheerio.load(html);
+  const seen = new Set();
+  const detailLinks = [];
+
+  $('a[href*="/w/"]').each((_, el) => {
+    const href = $(el).attr('href') || '';
+    const fallbackTitle = $(el).text().replace(/\s+/g, ' ').trim();
+    if (!href) return;
+    let absUrl;
+    try {
+      absUrl = new URL(href, finalUrl).href;
+    } catch {
+      return;
+    }
+    if (!/\/w\/[^/?#]+/i.test(absUrl) || seen.has(absUrl)) return;
+    seen.add(absUrl);
+    detailLinks.push({ absUrl, fallbackTitle });
+  });
+
+  const targets = detailLinks.slice(0, 15);
+  const settled = await Promise.allSettled(
+    targets.map(async ({ absUrl, fallbackTitle }) => {
+      const { body: detailHtml, finalUrl: detailFinalUrl } = await fetchText(absUrl);
+      const $d = cheerio.load(detailHtml);
+
+      const h1 = $d('h1').first().text().replace(/\s+/g, ' ').trim();
+      const pageTitle = $d('title').text().replace(/\s+/g, ' ').replace(/\s*-\s*PFRDA\s*$/i, '').trim();
+      const headline = h1 || pageTitle || fallbackTitle;
+
+      const bodyText = $d('.font-resized').text() || $d('body').text();
+      const pubMatch = bodyText.match(/Published\s*on\s*:\s*([0-9]{1,2}[-\/][0-9]{1,2}[-\/][0-9]{2,4})/i);
+      const noticeDate = pubMatch ? pubMatch[1] : '';
+
+      const rawPdfHref =
+        $d('a#dynamicFileURL').attr('href') ||
+        $d('a[href*="/documents/"][href*=".pdf"]').first().attr('href') ||
+        $d('a[href*=".pdf"]').first().attr('href') ||
+        '';
+
+      let pdfPath = detailFinalUrl;
+      if (rawPdfHref) {
+        try {
+          pdfPath = new URL(rawPdfHref, detailFinalUrl).href;
+        } catch {
+          pdfPath = detailFinalUrl;
+        }
+      }
+
+      return normalizeNotice(
+        {
+          category: portal.category,
+          headline,
+          pdfPath,
+          noticeDate,
+        },
+        detailFinalUrl
+      );
+    })
+  );
+
+  return settled
+    .filter((r) => r.status === 'fulfilled' && r.value)
+    .map((r) => r.value);
+}
+
 export const CUSTOM_ADAPTERS = {
   mpsc: scrapeMpsc,
   bpsc: scrapeBpsc,
   ssc: scrapeSsc,
+  pfrda: scrapePfrda,
 };
