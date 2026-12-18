@@ -41,9 +41,14 @@ jobs:
       - name: Run shard [${{ matrix.group }}] & sync to Google Sheets
         env:
           SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
+          VELOCITY_SHEET_ID: ${{ secrets.VELOCITY_SHEET_ID }}
+          VELOCITY_SHEET_URL: ${{ secrets.VELOCITY_SHEET_URL }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           SHEETS_WEBHOOK_URL: ${{ secrets.SHEETS_WEBHOOK_URL }}
           ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          EMAIL_RECIPIENTS: ${{ secrets.EMAIL_RECIPIENTS }}
         run: node src/index.js --group=${{ matrix.group }}
 
       - name: Commit shard state [${{ matrix.group }}]

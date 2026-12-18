@@ -6,6 +6,7 @@ import { scrapeWithPlaywright, closeBrowser } from './adapters/playwright_scrape
 import { hashNotice, loadSeenSet, saveSeenSet } from './lib/state.js';
 import { evaluateHealthAndAlert } from './lib/alerts.js';
 import { syncNoticesToSheet } from './lib/sheets_sync.js';
+import { sendNoticeEmails } from './lib/email_notify.js';
 
 const PORTALS_PATH = path.resolve('src/config/portals.json');
 const BLUEPRINTS_DIR = path.resolve('src/config/blueprints');
@@ -130,6 +131,12 @@ async function runGroup(groupName, portals, options) {
   if (!dryRun) {
     syncResult = await syncNoticesToSheet(newNotices, { useCli });
     await saveSeenSet(seenSet, seenPath);
+    if (newNotices.length > 0) {
+      const emailResult = await sendNoticeEmails(newNotices);
+      if (!emailResult.skipped) {
+        console.log(`[${groupName}] Emails sent: ${emailResult.sent}/${emailResult.total}`);
+      }
+    }
   }
   await evaluateHealthAndAlert(health, groupName);
 
