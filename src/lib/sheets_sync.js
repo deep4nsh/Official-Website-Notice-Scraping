@@ -63,14 +63,43 @@ async function getServiceAccountToken(sa) {
   return JSON.parse(res.body).access_token;
 }
 
+async function getExistingSheetHashes(spreadsheetId, sheetName, token) {
+  const range = encodeURIComponent(`${sheetName}!I2:I`);
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}`;
+  const res = await requestRaw(url, {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  const set = new Set();
+  if (res.status >= 200 && res.status < 300) {
+    const data = JSON.parse(res.body || '{}');
+    for (const r of data.values || []) {
+      const h = String(r[0] || '').trim().toLowerCase();
+      if (h) set.add(h);
+    }
+  }
+  return set;
+}
+
 async function appendViaServiceAccount(rows, spreadsheetId, sheetName, saJson) {
   const sa = JSON.parse(saJson);
   const token = await getServiceAccountToken(sa);
+  const existingHashes = await getExistingSheetHashes(spreadsheetId, sheetName, token);
+
+  const uniqueRows = [];
+  for (const row of rows) {
+    const h = String(row[8] || '').trim().toLowerCase();
+    if (h && existingHashes.has(h)) continue;
+    if (h) existingHashes.add(h);
+    uniqueRows.push(row);
+  }
+  if (uniqueRows.length === 0) return 0;
+
   const range = encodeURIComponent(`${sheetName}!A:I`);
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
 
-  for (let i = 0; i < rows.length; i += BATCH_SIZE) {
-    const chunk = rows.slice(i, i + BATCH_SIZE);
+  for (let i = 0; i < uniqueRows.length; i += BATCH_SIZE) {
+    const chunk = uniqueRows.slice(i, i + BATCH_SIZE);
     const res = await requestRaw(url, {
       method: 'POST',
       headers: {
@@ -83,6 +112,7 @@ async function appendViaServiceAccount(rows, spreadsheetId, sheetName, saJson) {
       throw new Error(`Sheets API append failed (${res.status}): ${res.body}`);
     }
   }
+  return uniqueRows.length;
 }
 
 async function appendViaWebhook(rows, webhookUrl) {
@@ -134,8 +164,8 @@ export async function syncNoticesToSheet(notices, options = {}) {
 
   if (process.env.GOOGLE_SERVICE_ACCOUNT_JSON) {
     if (!spreadsheetId) throw new Error('SPREADSHEET_ID env var is required for Service Account sync');
-    await appendViaServiceAccount(rows, spreadsheetId, sheetName, process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
-    return { synced: rows.length, mode: 'SERVICE_ACCOUNT_API' };
+    const synced = await appendViaServiceAccount(rows, spreadsheetId, sheetName, process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
+    return { synced, mode: 'SERVICE_ACCOUNT_API' };
   }
 
   if (process.env.SHEETS_WEBHOOK_URL) {
