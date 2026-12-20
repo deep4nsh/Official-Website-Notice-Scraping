@@ -1,15 +1,5 @@
 [
   {
-    "id": "jam",
-    "group": "mgmt_tech",
-    "category": "IIT JAM",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 1,
-    "newCount": 0,
-    "ms": 1378
-  },
-  {
     "id": "iapt",
     "group": "mgmt_tech",
     "category": "Olympiad (IAPT)",
@@ -17,17 +7,7 @@
     "status": "OK",
     "extracted": 9,
     "newCount": 0,
-    "ms": 1445
-  },
-  {
-    "id": "ioqm",
-    "group": "mgmt_tech",
-    "category": "Olympiad (IOQM)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 10,
-    "newCount": 0,
-    "ms": 1489
+    "ms": 1036
   },
   {
     "id": "sofworld",
@@ -37,17 +17,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1528
+    "ms": 1156
   },
   {
-    "id": "nata",
+    "id": "ioqm",
     "group": "mgmt_tech",
-    "category": "NATA",
+    "category": "Olympiad (IOQM)",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 2,
+    "extracted": 10,
     "newCount": 0,
-    "ms": 1765
+    "ms": 1405
   },
   {
     "id": "xatonline",
@@ -57,17 +37,17 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 1876
+    "ms": 1730
   },
   {
-    "id": "mahacet",
+    "id": "nata",
     "group": "mgmt_tech",
-    "category": "MHT-CET / MAH CET",
+    "category": "NATA",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 15,
+    "extracted": 2,
     "newCount": 0,
-    "ms": 2105
+    "ms": 1969
   },
   {
     "id": "uceed",
@@ -77,7 +57,7 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 2280
+    "ms": 2113
   },
   {
     "id": "jipmat_nta",
@@ -87,7 +67,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1091
+    "ms": 1309
   },
   {
     "id": "idp_ielts",
@@ -97,17 +77,17 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 2578
+    "ms": 2488
   },
   {
-    "id": "nmat",
+    "id": "mahacet",
     "group": "mgmt_tech",
-    "category": "MBA (NMAT)",
+    "category": "MHT-CET / MAH CET",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 2,
+    "extracted": 15,
     "newCount": 0,
-    "ms": 2870
+    "ms": 2596
   },
   {
     "id": "snaptest",
@@ -117,7 +97,17 @@
     "status": "OK",
     "extracted": 4,
     "newCount": 0,
-    "ms": 3012
+    "ms": 2994
+  },
+  {
+    "id": "nmat",
+    "group": "mgmt_tech",
+    "category": "MBA (NMAT)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 2,
+    "newCount": 0,
+    "ms": 3656
   },
   {
     "id": "nid",
@@ -127,7 +117,7 @@
     "status": "OK",
     "extracted": 12,
     "newCount": 0,
-    "ms": 4410
+    "ms": 3818
   },
   {
     "id": "gate2027",
@@ -137,7 +127,7 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 5240
+    "ms": 4560
   },
   {
     "id": "nift",
@@ -147,7 +137,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 5397
+    "ms": 5268
   },
   {
     "id": "nimcet",
@@ -157,7 +147,17 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 4719
+    "ms": 4506
+  },
+  {
+    "id": "jam",
+    "group": "mgmt_tech",
+    "category": "IIT JAM",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "OK",
+    "extracted": 2,
+    "newCount": 0,
+    "ms": 8808
   },
   {
     "id": "gmat",
@@ -167,7 +167,7 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 6975
+    "ms": 12137
   },
   {
     "id": "iimcat",
@@ -177,7 +177,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 7438
+    "ms": 13460
   },
   {
     "id": "ouat",
@@ -187,7 +187,7 @@
     "status": "ERROR",
     "extracted": 0,
     "newCount": 0,
-    "error": "page.goto: net::ERR_CONNECTION_REFUSED at https://ouat.ac.in/\nCall log:\n  - navigating to \"https://ouat.ac.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 24884
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://ouat.ac.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35434
   }
 ]
