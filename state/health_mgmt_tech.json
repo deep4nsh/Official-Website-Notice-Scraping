@@ -1,15 +1,5 @@
 [
   {
-    "id": "iapt",
-    "group": "mgmt_tech",
-    "category": "Olympiad (IAPT)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 9,
-    "newCount": 0,
-    "ms": 997
-  },
-  {
     "id": "sofworld",
     "group": "mgmt_tech",
     "category": "Olympiad (SOF)",
@@ -17,7 +7,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1418
+    "ms": 1172
   },
   {
     "id": "ioqm",
@@ -27,17 +17,7 @@
     "status": "OK",
     "extracted": 10,
     "newCount": 0,
-    "ms": 1591
-  },
-  {
-    "id": "uceed",
-    "group": "mgmt_tech",
-    "category": "UCEED",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 5,
-    "newCount": 0,
-    "ms": 1785
+    "ms": 1449
   },
   {
     "id": "xatonline",
@@ -47,7 +27,7 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 1926
+    "ms": 1599
   },
   {
     "id": "nata",
@@ -57,7 +37,7 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 2177
+    "ms": 1742
   },
   {
     "id": "jipmat_nta",
@@ -67,17 +47,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1780
-  },
-  {
-    "id": "mahacet",
-    "group": "mgmt_tech",
-    "category": "MHT-CET / MAH CET",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 2832
+    "ms": 1225
   },
   {
     "id": "idp_ielts",
@@ -87,17 +57,27 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 2923
+    "ms": 1898
   },
   {
-    "id": "snaptest",
+    "id": "mahacet",
     "group": "mgmt_tech",
-    "category": "MBA (SNAP)",
+    "category": "MHT-CET / MAH CET",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 4,
+    "extracted": 15,
     "newCount": 0,
-    "ms": 3216
+    "ms": 2016
+  },
+  {
+    "id": "uceed",
+    "group": "mgmt_tech",
+    "category": "UCEED",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 5,
+    "newCount": 0,
+    "ms": 2374
   },
   {
     "id": "nmat",
@@ -107,7 +87,17 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 3314
+    "ms": 2556
+  },
+  {
+    "id": "snaptest",
+    "group": "mgmt_tech",
+    "category": "MBA (SNAP)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 4,
+    "newCount": 0,
+    "ms": 2903
   },
   {
     "id": "nid",
@@ -117,7 +107,7 @@
     "status": "OK",
     "extracted": 12,
     "newCount": 0,
-    "ms": 4311
+    "ms": 3159
   },
   {
     "id": "gate2027",
@@ -127,7 +117,7 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 5415
+    "ms": 4109
   },
   {
     "id": "nift",
@@ -137,7 +127,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 5813
+    "ms": 4978
   },
   {
     "id": "nimcet",
@@ -147,7 +137,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 4277
+    "ms": 5839
   },
   {
     "id": "iimcat",
@@ -157,7 +147,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 8400
+    "ms": 8163
   },
   {
     "id": "gmat",
@@ -167,7 +157,7 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 11277
+    "ms": 12917
   },
   {
     "id": "jam",
@@ -178,7 +168,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: net::ERR_TIMED_OUT at https://jam.iitkgp.ac.in/\nCall log:\n  - navigating to \"https://jam.iitkgp.ac.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 30508
+    "ms": 31984
   },
   {
     "id": "ouat",
@@ -189,6 +179,17 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://ouat.ac.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35244
+    "ms": 36672
+  },
+  {
+    "id": "iapt",
+    "group": "mgmt_tech",
+    "category": "Olympiad (IAPT)",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://iapt.org.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 36688
   }
 ]
