@@ -1,15 +1,5 @@
 [
   {
-    "id": "neet_nta",
-    "group": "central",
-    "category": "NEET",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 914
-  },
-  {
     "id": "mcc_ug",
     "group": "central",
     "category": "NEET Counselling (MCC)",
@@ -17,7 +7,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1079
+    "ms": 665
+  },
+  {
+    "id": "neet_nta",
+    "group": "central",
+    "category": "NEET",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 1063
   },
   {
     "id": "jeemain_nta",
@@ -27,7 +27,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1259
+    "ms": 1180
   },
   {
     "id": "ugcnet_nta",
@@ -37,27 +37,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1286
-  },
-  {
-    "id": "cuet_pg_nta",
-    "group": "central",
-    "category": "CUET PG",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 1707
-  },
-  {
-    "id": "gat_bet_nta",
-    "group": "central",
-    "category": "GAT-B / BET",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 1780
+    "ms": 1395
   },
   {
     "id": "csirnet_nta",
@@ -67,7 +47,27 @@
     "status": "OK",
     "extracted": 10,
     "newCount": 0,
-    "ms": 1934
+    "ms": 1440
+  },
+  {
+    "id": "gat_bet_nta",
+    "group": "central",
+    "category": "GAT-B / BET",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 1714
+  },
+  {
+    "id": "cuet_pg_nta",
+    "group": "central",
+    "category": "CUET PG",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 1912
   },
   {
     "id": "nbe",
@@ -77,7 +77,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 2765
+    "ms": 2815
   },
   {
     "id": "ctet",
@@ -87,7 +87,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 3752
+    "ms": 3796
   },
   {
     "id": "cuet_ug_nta",
@@ -97,7 +97,7 @@
     "status": "OK",
     "extracted": 13,
     "newCount": 0,
-    "ms": 4097
+    "ms": 4212
   },
   {
     "id": "indiancoastguard",
@@ -107,17 +107,7 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 2608
-  },
-  {
-    "id": "aiimsexams",
-    "group": "central",
-    "category": "AIIMS",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 2,
-    "newCount": 0,
-    "ms": 4932
+    "ms": 2729
   },
   {
     "id": "aiimsexams_www",
@@ -127,17 +117,7 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 4230
-  },
-  {
-    "id": "afmc",
-    "group": "central",
-    "category": "Defence (AFMC)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 2389
+    "ms": 4383
   },
   {
     "id": "aiims_advt",
@@ -147,7 +127,17 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 5159
+    "ms": 5125
+  },
+  {
+    "id": "aiimsexams",
+    "group": "central",
+    "category": "AIIMS",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 2,
+    "newCount": 0,
+    "ms": 5410
   },
   {
     "id": "ruhsraj",
@@ -157,7 +147,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 5579
+    "ms": 4527
+  },
+  {
+    "id": "afmc",
+    "group": "central",
+    "category": "Defence (AFMC)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 2787
   },
   {
     "id": "drdo",
@@ -168,47 +168,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: net::ERR_CONNECTION_REFUSED at https://www.drdo.gov.in/drdo/en/offerings/vacancies/ceptam-11-advertisement-post-sta-b-and-technician\nCall log:\n  - navigating to \"https://www.drdo.gov.in/drdo/en/offerings/vacancies/ceptam-11-advertisement-post-sta-b-and-technician\", waiting until \"domcontentloaded\"\n",
-    "ms": 1495
-  },
-  {
-    "id": "afcat",
-    "group": "central",
-    "category": "Defence (AFCAT)",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "EMPTY",
-    "extracted": 0,
-    "newCount": 0,
-    "ms": 5067
-  },
-  {
-    "id": "territorialarmy",
-    "group": "central",
-    "category": "Defence (Territorial Army)",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "EMPTY",
-    "extracted": 0,
-    "newCount": 0,
-    "ms": 5099
-  },
-  {
-    "id": "agnipathvayu",
-    "group": "central",
-    "category": "Defence (Agnipath Vayu)",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "EMPTY",
-    "extracted": 0,
-    "newCount": 0,
-    "ms": 3957
-  },
-  {
-    "id": "rrbapply",
-    "group": "central",
-    "category": "RRB Apply",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "EMPTY",
-    "extracted": 0,
-    "newCount": 0,
-    "ms": 5887
+    "ms": 502
   },
   {
     "id": "jeeadv",
@@ -218,7 +178,47 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 5937
+    "ms": 3667
+  },
+  {
+    "id": "territorialarmy",
+    "group": "central",
+    "category": "Defence (Territorial Army)",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "EMPTY",
+    "extracted": 0,
+    "newCount": 0,
+    "ms": 3980
+  },
+  {
+    "id": "afcat",
+    "group": "central",
+    "category": "Defence (AFCAT)",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "EMPTY",
+    "extracted": 0,
+    "newCount": 0,
+    "ms": 4032
+  },
+  {
+    "id": "agnipathvayu",
+    "group": "central",
+    "category": "Defence (Agnipath Vayu)",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "EMPTY",
+    "extracted": 0,
+    "newCount": 0,
+    "ms": 3861
+  },
+  {
+    "id": "rrbapply",
+    "group": "central",
+    "category": "RRB Apply",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "EMPTY",
+    "extracted": 0,
+    "newCount": 0,
+    "ms": 5102
   },
   {
     "id": "joinindianarmy",
@@ -229,7 +229,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: net::ERR_CONNECTION_RESET at https://joinindianarmy.nic.in/\nCall log:\n  - navigating to \"https://joinindianarmy.nic.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 4504
+    "ms": 4731
   },
   {
     "id": "gpat_nta",
@@ -239,7 +239,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 12010
+    "ms": 10910
   },
   {
     "id": "ssc",
@@ -250,7 +250,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://ssc.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35057
+    "ms": 35034
   },
   {
     "id": "joinindiannavy",
@@ -261,7 +261,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.joinindiannavy.gov.in/en/event/online-application-window-for-ssc-various-entries-jan-27-course-is-live-download-advertisement-login-to-apply-closed.html\", waiting until \"domcontentloaded\"\n",
-    "ms": 35035
+    "ms": 35033
   },
   {
     "id": "rrb_indianrailways",
@@ -272,6 +272,6 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://rrb.indianrailways.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35037
+    "ms": 35031
   }
 ]
