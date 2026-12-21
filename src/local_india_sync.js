@@ -20,6 +20,7 @@ const GROUPS = ['central', 'psc_law', 'banking_prof', 'mgmt_tech', 'boards'];
 const CONFIG_DIR = path.join(os.homedir(), '.config');
 const ENV_FILE = path.join(CONFIG_DIR, 'notice-scraper.env');
 const STAMP_FILE = path.join(CONFIG_DIR, 'notice-scraper-last-run.txt');
+const LOCAL_SEEN_FILE = path.join(CONFIG_DIR, 'notice-scraper-local-seen.json');
 const LOCK_FILE = '/tmp/official-scraper-india.lock';
 
 function getIstDateStr(offsetDays = 0) {
@@ -73,19 +74,41 @@ async function waitForNetwork(retries = 6) {
   return false;
 }
 
-async function fetchExistingSheetHashes(spreadsheetId) {
-  const { stdout } = await execFileAsync('gsheets', [
-    'readonly',
-    'read',
-    spreadsheetId,
-    'Sheet1!I2:I',
-  ]);
-  const set = new Set();
-  for (const line of stdout.split(/\r?\n/)) {
-    const h = line.trim().toLowerCase();
-    if (h && !h.startsWith('hash')) set.add(h);
+async function loadLocalSeenHashes() {
+  try {
+    const arr = JSON.parse(await fs.readFile(LOCAL_SEEN_FILE, 'utf8'));
+    return new Set(Array.isArray(arr) ? arr.map((x) => String(x).toLowerCase()) : []);
+  } catch {
+    return new Set();
   }
-  return set;
+}
+
+async function saveLocalSeenHashes(set) {
+  await fs.mkdir(CONFIG_DIR, { recursive: true });
+  const arr = Array.from(set).slice(-20000);
+  await fs.writeFile(LOCAL_SEEN_FILE, JSON.stringify(arr, null, 2));
+}
+
+async function fetchExistingSheetHashes(spreadsheetId) {
+  const localSeen = await loadLocalSeenHashes();
+  if (process.env.GOOGLE_SERVICE_ACCOUNT_JSON || process.env.SHEETS_WEBHOOK_URL) {
+    return localSeen;
+  }
+  try {
+    const { stdout } = await execFileAsync('gsheets', [
+      'readonly',
+      'read',
+      spreadsheetId,
+      'Sheet1!I2:I',
+    ]);
+    for (const line of stdout.split(/\r?\n/)) {
+      const h = line.trim().toLowerCase();
+      if (h && !h.startsWith('hash')) localSeen.add(h);
+    }
+  } catch (err) {
+    console.warn('[india-sync] gsheets read skipped:', err.message.split('\n')[0]);
+  }
+  return localSeen;
 }
 
 async function sortSheetNewestFirst(spreadsheetId) {
@@ -207,15 +230,22 @@ async function main() {
     console.log(`[india-sync] New D-2 / unseen notices to sync: ${toSync.length}`);
 
     if (!dryRun && toSync.length > 0) {
-      const syncRes = await syncNoticesToSheet(toSync, { useCli: true });
+      const useCli = !process.env.GOOGLE_SERVICE_ACCOUNT_JSON && !process.env.SHEETS_WEBHOOK_URL;
+      const syncRes = await syncNoticesToSheet(toSync, { useCli });
       console.log('[india-sync] Sheet sync:', JSON.stringify(syncRes));
-      await sortSheetNewestFirst(process.env.SPREADSHEET_ID);
-      console.log('[india-sync] Sorted Sheet1 newest-first.');
-
-      const emailRes = await sendNoticeEmails(toSync);
-      if (!emailRes.skipped) {
-        console.log(`[india-sync] Team emails sent: ${emailRes.sent}/${emailRes.total}`);
+      if (syncRes.synced > 0) {
+        await saveLocalSeenHashes(sheetHashes);
+        if (useCli) {
+          await sortSheetNewestFirst(process.env.SPREADSHEET_ID);
+          console.log('[india-sync] Sorted Sheet1 newest-first.');
+        }
+        const emailRes = await sendNoticeEmails(toSync);
+        if (!emailRes.skipped) {
+          console.log(`[india-sync] Team emails sent: ${emailRes.sent}/${emailRes.total}`);
+        }
       }
+    } else if (!dryRun) {
+      await saveLocalSeenHashes(sheetHashes);
     }
 
     // Run URL self-healer on any portals that failed both in CI and locally
