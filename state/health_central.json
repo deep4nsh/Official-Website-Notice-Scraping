@@ -7,17 +7,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 965
-  },
-  {
-    "id": "jeemain_nta",
-    "group": "central",
-    "category": "JEE Main",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 1006
+    "ms": 667
   },
   {
     "id": "ugcnet_nta",
@@ -27,7 +17,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1239
+    "ms": 1232
+  },
+  {
+    "id": "jeemain_nta",
+    "group": "central",
+    "category": "JEE Main",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 1303
   },
   {
     "id": "csirnet_nta",
@@ -37,17 +37,7 @@
     "status": "OK",
     "extracted": 10,
     "newCount": 0,
-    "ms": 1327
-  },
-  {
-    "id": "mcc_ug",
-    "group": "central",
-    "category": "NEET Counselling (MCC)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 1440
+    "ms": 1579
   },
   {
     "id": "cuet_pg_nta",
@@ -57,7 +47,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1514
+    "ms": 1839
   },
   {
     "id": "gat_bet_nta",
@@ -67,7 +57,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1591
+    "ms": 1879
+  },
+  {
+    "id": "mcc_ug",
+    "group": "central",
+    "category": "NEET Counselling (MCC)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 2567
   },
   {
     "id": "nbe",
@@ -77,27 +77,37 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 2621
+    "ms": 3029
   },
   {
-    "id": "aiims_advt",
+    "id": "ctet",
     "group": "central",
-    "category": "AIIMS Advertisement",
+    "category": "CTET",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 2,
+    "extracted": 15,
     "newCount": 0,
-    "ms": 4486
+    "ms": 4181
   },
   {
-    "id": "aiimsexams_www",
+    "id": "cuet_ug_nta",
     "group": "central",
-    "category": "AIIMS (www)",
+    "category": "CUET UG",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 2,
+    "extracted": 13,
     "newCount": 0,
-    "ms": 3779
+    "ms": 4444
+  },
+  {
+    "id": "indiancoastguard",
+    "group": "central",
+    "category": "Defence (Coast Guard)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 5,
+    "newCount": 0,
+    "ms": 3047
   },
   {
     "id": "aiimsexams",
@@ -107,7 +117,37 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 4942
+    "ms": 5126
+  },
+  {
+    "id": "aiims_advt",
+    "group": "central",
+    "category": "AIIMS Advertisement",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 2,
+    "newCount": 0,
+    "ms": 5276
+  },
+  {
+    "id": "aiimsexams_www",
+    "group": "central",
+    "category": "AIIMS (www)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 2,
+    "newCount": 0,
+    "ms": 4714
+  },
+  {
+    "id": "afmc",
+    "group": "central",
+    "category": "Defence (AFMC)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 3068
   },
   {
     "id": "ruhsraj",
@@ -117,27 +157,18 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 5119
+    "ms": 5612
   },
   {
-    "id": "jeeadv",
+    "id": "drdo",
     "group": "central",
-    "category": "JEE Advanced",
+    "category": "Defence (DRDO)",
     "method": "TIER_3_PLAYWRIGHT",
-    "status": "OK",
-    "extracted": 2,
-    "newCount": 0,
-    "ms": 6291
-  },
-  {
-    "id": "rrbapply",
-    "group": "central",
-    "category": "RRB Apply",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "EMPTY",
+    "status": "ERROR",
     "extracted": 0,
     "newCount": 0,
-    "ms": 7587
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at https://www.drdo.gov.in/drdo/en/offerings/vacancies/ceptam-11-advertisement-post-sta-b-and-technician\nCall log:\n  - navigating to \"https://www.drdo.gov.in/drdo/en/offerings/vacancies/ceptam-11-advertisement-post-sta-b-and-technician\", waiting until \"domcontentloaded\"\n",
+    "ms": 821
   },
   {
     "id": "afcat",
@@ -147,7 +178,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 7707
+    "ms": 4816
   },
   {
     "id": "agnipathvayu",
@@ -157,7 +188,27 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 7731
+    "ms": 3996
+  },
+  {
+    "id": "jeeadv",
+    "group": "central",
+    "category": "JEE Advanced",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "OK",
+    "extracted": 2,
+    "newCount": 0,
+    "ms": 4894
+  },
+  {
+    "id": "rrbapply",
+    "group": "central",
+    "category": "RRB Apply",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "EMPTY",
+    "extracted": 0,
+    "newCount": 0,
+    "ms": 5559
   },
   {
     "id": "territorialarmy",
@@ -167,7 +218,18 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 10296
+    "ms": 5606
+  },
+  {
+    "id": "joinindianarmy",
+    "group": "central",
+    "category": "Defence (Indian Army)",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: net::ERR_CONNECTION_RESET at https://joinindianarmy.nic.in/\nCall log:\n  - navigating to \"https://joinindianarmy.nic.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 4545
   },
   {
     "id": "gpat_nta",
@@ -177,7 +239,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 13835
+    "ms": 12417
   },
   {
     "id": "ssc",
@@ -188,6 +250,17 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://ssc.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35040
+  },
+  {
+    "id": "joinindiannavy",
+    "group": "central",
+    "category": "Defence (Indian Navy)",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.joinindiannavy.gov.in/en/event/online-application-window-for-ssc-various-entries-jan-27-course-is-live-download-advertisement-login-to-apply-closed.html\", waiting until \"domcontentloaded\"\n",
     "ms": 35031
   },
   {
@@ -199,83 +272,6 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://rrb.indianrailways.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35032
-  },
-  {
-    "id": "ctet",
-    "group": "central",
-    "category": "CTET",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://ctet.nic.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35042
-  },
-  {
-    "id": "cuet_ug_nta",
-    "group": "central",
-    "category": "CUET UG",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://cuet.nta.nic.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35043
-  },
-  {
-    "id": "joinindianarmy",
-    "group": "central",
-    "category": "Defence (Indian Army)",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://joinindianarmy.nic.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35039
-  },
-  {
-    "id": "joinindiannavy",
-    "group": "central",
-    "category": "Defence (Indian Navy)",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.joinindiannavy.gov.in/en/event/online-application-window-for-ssc-various-entries-jan-27-course-is-live-download-advertisement-login-to-apply-closed.html\", waiting until \"domcontentloaded\"\n",
-    "ms": 35033
-  },
-  {
-    "id": "indiancoastguard",
-    "group": "central",
-    "category": "Defence (Coast Guard)",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://indiancoastguard.gov.in/recruitment\", waiting until \"domcontentloaded\"\n",
-    "ms": 35034
-  },
-  {
-    "id": "afmc",
-    "group": "central",
-    "category": "Defence (AFMC)",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://afmc.nic.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35028
-  },
-  {
-    "id": "drdo",
-    "group": "central",
-    "category": "Defence (DRDO)",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.drdo.gov.in/drdo/en/offerings/vacancies/ceptam-11-advertisement-post-sta-b-and-technician\", waiting until \"domcontentloaded\"\n",
-    "ms": 35026
+    "ms": 35025
   }
 ]
