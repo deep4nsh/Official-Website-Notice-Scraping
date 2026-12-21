@@ -77,22 +77,60 @@ async function discoverReplacementUrl(portal) {
     }
   }
 
-  // 3. Validate candidates with scrapeHtmlPortal (must extract >= 2 valid notices)
+function isDirectPdfOrSpecificNotice(noticeUrl) {
+  try {
+    const u = new URL(noticeUrl);
+    const pNorm = u.pathname.replace(/\/+$/, '') || '/';
+    if (/\.(pdf|ashx|docx?|xlsx?)(\?|$)/i.test(noticeUrl)) return { ok: true, isPdf: true };
+    if (/[?&](id|nid|advt|notice|file|documentId)=/i.test(u.search)) return { ok: true, isPdf: false };
+    const isIndexOrHub =
+      pNorm === '/' ||
+      /\/(index(\.(html|php|aspx|jsp))?|home|page\/\d+|category\/[^/]+|tag\/[^/]+|archive|list|view[-_ ]?all)$/i.test(pNorm);
+    if (isIndexOrHub) return { ok: false, isPdf: false };
+    // Specific notice detail page must have a deep slug (>= 15 chars in last segment)
+    const lastSeg = pNorm.split('/').pop() || '';
+    return { ok: lastSeg.length >= 15 && /[-_]/.test(lastSeg), isPdf: false };
+  } catch {
+    return { ok: false, isPdf: false };
+  }
+}
+
+  // 3. Validate candidates with scrapeHtmlPortal: require >= 2 direct PDFs or specific notice links
   const currentPrimary = (Array.isArray(portal.noticeUrls) && portal.noticeUrls[0]) || portal.url;
+  let best = null;
   for (const candidate of candidates) {
     if (candidate === currentPrimary) continue;
     try {
       const testPortal = { ...portal, url: candidate, noticeUrls: undefined };
       const items = await scrapeHtmlPortal(testPortal);
-      if (items.length >= 2) {
-        return { newUrl: candidate, extracted: items.length, sample: items[0]?.headline || '' };
+      if (items.length < 2) continue;
+
+      let pdfCount = 0;
+      let validCount = 0;
+      for (const it of items) {
+        const check = isDirectPdfOrSpecificNotice(it.pdfPath || '');
+        if (check.ok) validCount++;
+        if (check.isPdf) pdfCount++;
+      }
+
+      if (validCount < 2 || validCount < Math.ceil(items.length * 0.5)) continue;
+      const score = pdfCount * 10 + validCount;
+      if (!best || score > best.score) {
+        best = {
+          newUrl: candidate,
+          extracted: items.length,
+          pdfCount,
+          validCount,
+          score,
+          sample: items[0]?.headline || '',
+        };
       }
     } catch {
       // candidate failed
     }
   }
 
-  return null;
+  return best;
 }
 
 async function sendHealerEmail(subject, htmlBody, textBody) {
