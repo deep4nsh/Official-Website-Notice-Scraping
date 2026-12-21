@@ -7,17 +7,7 @@
     "status": "OK",
     "extracted": 9,
     "newCount": 0,
-    "ms": 871
-  },
-  {
-    "id": "ioqm",
-    "group": "mgmt_tech",
-    "category": "Olympiad (IOQM)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 10,
-    "newCount": 0,
-    "ms": 1487
+    "ms": 1169
   },
   {
     "id": "sofworld",
@@ -27,37 +17,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1532
+    "ms": 1214
   },
   {
-    "id": "jam",
+    "id": "ioqm",
     "group": "mgmt_tech",
-    "category": "IIT JAM",
+    "category": "Olympiad (IOQM)",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 1,
+    "extracted": 10,
     "newCount": 0,
-    "ms": 1534
-  },
-  {
-    "id": "idp_ielts",
-    "group": "mgmt_tech",
-    "category": "IELTS (IDP)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 1,
-    "newCount": 0,
-    "ms": 1559
-  },
-  {
-    "id": "nmat",
-    "group": "mgmt_tech",
-    "category": "MBA (NMAT)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 2,
-    "newCount": 0,
-    "ms": 1760
+    "ms": 1682
   },
   {
     "id": "jipmat_nta",
@@ -67,7 +37,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 927
+    "ms": 867
   },
   {
     "id": "uceed",
@@ -77,17 +47,7 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 2143
-  },
-  {
-    "id": "snaptest",
-    "group": "mgmt_tech",
-    "category": "MBA (SNAP)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 4,
-    "newCount": 0,
-    "ms": 2211
+    "ms": 2275
   },
   {
     "id": "mahacet",
@@ -97,7 +57,37 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 2841
+    "ms": 2847
+  },
+  {
+    "id": "nmat",
+    "group": "mgmt_tech",
+    "category": "MBA (NMAT)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 2,
+    "newCount": 0,
+    "ms": 2872
+  },
+  {
+    "id": "idp_ielts",
+    "group": "mgmt_tech",
+    "category": "IELTS (IDP)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 1,
+    "newCount": 0,
+    "ms": 3166
+  },
+  {
+    "id": "snaptest",
+    "group": "mgmt_tech",
+    "category": "MBA (SNAP)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 4,
+    "newCount": 0,
+    "ms": 3236
   },
   {
     "id": "gate2027",
@@ -107,7 +97,7 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 4016
+    "ms": 4236
   },
   {
     "id": "nift",
@@ -117,7 +107,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 4998
+    "ms": 11364
   },
   {
     "id": "xatonline",
@@ -127,7 +117,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 5585
+    "ms": 7264
   },
   {
     "id": "nata",
@@ -137,7 +127,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 5630
+    "ms": 7482
   },
   {
     "id": "nid",
@@ -147,7 +137,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 6104
+    "ms": 7645
   },
   {
     "id": "nimcet",
@@ -157,17 +147,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 6346
-  },
-  {
-    "id": "iimcat",
-    "group": "mgmt_tech",
-    "category": "MBA (CAT)",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "EMPTY",
-    "extracted": 0,
-    "newCount": 0,
-    "ms": 7054
+    "ms": 8234
   },
   {
     "id": "gmat",
@@ -177,7 +157,28 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 13737
+    "ms": 10446
+  },
+  {
+    "id": "iimcat",
+    "group": "mgmt_tech",
+    "category": "MBA (CAT)",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 17338
+  },
+  {
+    "id": "jam",
+    "group": "mgmt_tech",
+    "category": "IIT JAM",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://jam.iitkgp.ac.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35033
   },
   {
     "id": "ouat",
@@ -188,6 +189,6 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://ouat.ac.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35030
+    "ms": 35033
   }
 ]
