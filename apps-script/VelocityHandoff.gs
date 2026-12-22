@@ -40,9 +40,30 @@ function syncOfficialTrackerToVelocity() {
   const seenLinks = new Set();
   if (dstLast >= 2) {
     const existing = dstSheet.getRange(2, 2, dstLast - 1, 8).getValues(); // B:I
+    let lastBackfillTs = 0;
+    let backfillCount = 0;
+    const updatedColB = [];
+
     for (const r of existing) {
-      if (r[0]) seenIds.add(String(r[0]).trim().toLowerCase());
+      let id = String(r[0] || '').trim();
+      if (id && !id.startsWith('NSR')) {
+        let ts = Date.now();
+        if (ts <= lastBackfillTs) ts = lastBackfillTs + 1;
+        lastBackfillTs = ts;
+        id = 'NSR' + ts.toString(36).toUpperCase();
+        while (seenIds.has(id.toLowerCase())) {
+          lastBackfillTs += 1;
+          id = 'NSR' + lastBackfillTs.toString(36).toUpperCase();
+        }
+        backfillCount++;
+      }
+      updatedColB.push([id]);
+      if (id) seenIds.add(id.toLowerCase());
       if (r[7]) seenLinks.add(String(r[7]).trim().toLowerCase());
+    }
+
+    if (backfillCount > 0) {
+      dstSheet.getRange(2, 2, updatedColB.length, 1).setValues(updatedColB);
     }
   }
 
