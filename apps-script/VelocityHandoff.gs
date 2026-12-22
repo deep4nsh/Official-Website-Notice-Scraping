@@ -47,14 +47,23 @@ function syncOfficialTrackerToVelocity() {
   }
 
   const toAppend = [];
+  let lastTs = 0;
   for (const r of srcValues) {
-    const [category, scrapeDate, noticeDate, headline, pdfPath, , , , hashId] = r;
+    const [category, scrapeDate, noticeDate, headline, pdfPath] = r;
     if (!headline || !pdfPath) continue;
     const cleanUrl = String(pdfPath).trim().replace(/ /g, '%20');
-    const taskId = String(hashId || '').trim() || Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, cleanUrl)
-      .map((b) => ('0' + (b & 0xff).toString(16)).slice(-2)).join('').slice(0, 16);
 
-    if (seenIds.has(taskId.toLowerCase()) || seenLinks.has(cleanUrl.toLowerCase())) continue;
+    if (seenLinks.has(cleanUrl.toLowerCase())) continue;
+
+    let ts = Date.now();
+    if (ts <= lastTs) ts = lastTs + 1;
+    lastTs = ts;
+    let taskId = 'NSR' + ts.toString(36).toUpperCase();
+    while (seenIds.has(taskId.toLowerCase())) {
+      lastTs += 1;
+      taskId = 'NSR' + lastTs.toString(36).toUpperCase();
+    }
+
     seenIds.add(taskId.toLowerCase());
     seenLinks.add(cleanUrl.toLowerCase());
 

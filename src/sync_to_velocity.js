@@ -65,17 +65,23 @@ async function appendVelocityViaCli(rows) {
   }
 }
 
+let lastTaskTs = 0;
+function nextTaskId() {
+  let ts = Date.now();
+  if (ts <= lastTaskTs) ts = lastTaskTs + 1;
+  lastTaskTs = ts;
+  return 'NSR' + ts.toString(36).toUpperCase();
+}
+
 /**
  * Map an Official Tracker row (A:I) into Scraper to Velocity (A:I):
  * A: Date | B: Task ID | C: Category | D: Sub Category | E: SEO SPOC |
  * F: Content Type | G: Topic / Primary Keyword | H: Secondary & LongTail KWs | I: Source Link
  */
 export function mapToVelocityRow(row) {
-  const [category = '', scrapeDate = '', noticeDate = '', headline = '', pdfPath = '', , , , hashId = ''] = row;
+  const [category = '', scrapeDate = '', noticeDate = '', headline = '', pdfPath = ''] = row;
   const cleanUrl = safeUrl(pdfPath);
-  const taskId =
-    String(hashId || '').trim() ||
-    crypto.createHash('sha256').update(cleanUrl.toLowerCase()).digest('hex').slice(0, 16);
+  const taskId = nextTaskId();
 
   return [
     toIsoYmd(noticeDate, scrapeDate),
