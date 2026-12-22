@@ -7,7 +7,7 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 1053
+    "ms": 811
   },
   {
     "id": "clat",
@@ -17,7 +17,7 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 2075
+    "ms": 2511
   },
   {
     "id": "aibe",
@@ -27,7 +27,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 2803
+    "ms": 2871
   },
   {
     "id": "uppsc",
@@ -37,7 +37,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 2958
+    "ms": 3079
   },
   {
     "id": "slat",
@@ -47,7 +47,17 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 3031
+    "ms": 3682
+  },
+  {
+    "id": "mpsc",
+    "group": "psc_law",
+    "category": "MPSC",
+    "method": "TIER_1_CUSTOM",
+    "status": "OK",
+    "extracted": 20,
+    "newCount": 0,
+    "ms": 3900
   },
   {
     "id": "csbc_bihar",
@@ -57,27 +67,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 4391
-  },
-  {
-    "id": "bpsc",
-    "group": "psc_law",
-    "category": "BPSC",
-    "method": "TIER_1_CUSTOM",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 4937
-  },
-  {
-    "id": "uppbpb",
-    "group": "psc_law",
-    "category": "UP Police (UPPBPB)",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 5158
+    "ms": 4086
   },
   {
     "id": "bpssc_bihar",
@@ -87,7 +77,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 4187
+    "ms": 4743
   },
   {
     "id": "bihar_vidhan",
@@ -97,17 +87,27 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 3318
+    "ms": 3219
   },
   {
-    "id": "mpsc",
+    "id": "bpsc",
     "group": "psc_law",
-    "category": "MPSC",
+    "category": "BPSC",
     "method": "TIER_1_CUSTOM",
     "status": "OK",
-    "extracted": 10,
+    "extracted": 15,
     "newCount": 0,
-    "ms": 16187
+    "ms": 5864
+  },
+  {
+    "id": "uppbpb",
+    "group": "psc_law",
+    "category": "UP Police (UPPBPB)",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 5984
   },
   {
     "id": "nludelhi",
@@ -117,18 +117,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 11261
-  },
-  {
-    "id": "opsc",
-    "group": "psc_law",
-    "category": "OPSC",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.opsc.gov.in/Public/OPSC/Default.aspx\", waiting until \"domcontentloaded\"\n",
-    "ms": 37443
+    "ms": 9317
   },
   {
     "id": "upessc",
@@ -139,29 +128,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.upessc.up.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 37447
-  },
-  {
-    "id": "mppsc",
-    "group": "psc_law",
-    "category": "MPPSC",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://mppsc.mp.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 37450
-  },
-  {
-    "id": "rssb",
-    "group": "psc_law",
-    "category": "RSSB Rajasthan",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://rssb.rajasthan.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 37453
+    "ms": 35271
   },
   {
     "id": "rpsc",
@@ -172,7 +139,40 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://rpsc.rajasthan.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 37456
+    "ms": 35275
+  },
+  {
+    "id": "rssb",
+    "group": "psc_law",
+    "category": "RSSB Rajasthan",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://rssb.rajasthan.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35279
+  },
+  {
+    "id": "opsc",
+    "group": "psc_law",
+    "category": "OPSC",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.opsc.gov.in/Public/OPSC/Default.aspx\", waiting until \"domcontentloaded\"\n",
+    "ms": 35288
+  },
+  {
+    "id": "mppsc",
+    "group": "psc_law",
+    "category": "MPPSC",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://mppsc.mp.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35290
   },
   {
     "id": "upsssc",
@@ -183,7 +183,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://upsssc.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35044
+    "ms": 35057
   },
   {
     "id": "up_legis",
@@ -194,6 +194,6 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://uplegisassembly.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35037
+    "ms": 35050
   }
 ]
