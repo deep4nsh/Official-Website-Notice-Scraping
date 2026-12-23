@@ -5,6 +5,16 @@
  */
 const RECEIVER_SPREADSHEET_ID = 'YOUR_SPREADSHEET_ID';
 const RECEIVER_SHEET_NAME = 'Sheet1';
+const PW_CATEGORIES = ["Board Exam + CUET","Defence","Defence Offline","Foundation","NEET-JEE","Pre-Foundation","State Board","Vernacular","ACCA","BDS","CA","CA Final","CA Offline","CFA","CLAT","Commerce","CS","CUET PG","Design Wallah","IELTS","IIT JAM + CSIR NET","IPMAT","MBA","NEET PG","NIMCET","Nursing","Pharma","SB Commerce","UGC Net","AE JE","Agriculture Wallah","GATE","Judiciary","UPSC Offline","State PSC - BPSC","State PSC - MPPSC","State PSC - MPSC","State PSC - OPSC","State PSC - UPPSC","State PSC - RAS","UPSC","SSC","State Exams","Banking","JAIIB & CAIIB","Teaching","State PSC - WBPSC","Govt Exam - Offline","Railways","Career Kaptain","Test Series","Power Batch","Skills","PW IOI","SOH","AcadFly","Medharthi","Devices","PW Academy","Govt Partnership","E-COM","Curious Junior - Fundo","VP","PS","TC","PW Talks","LexGlobal","CBSE Science","CBSE Arts","PIOTT","PiTAB","Learnx","Vernacular english","Earners","Paramedical","Gurukulam","Xylem - Online","KP","UC - Offline","UC - Online","Penpencil","Finz","Bothra","Preponline","PW Foundation","Subsi Others","Subsi misc.","Ineuron","Kay Lifestyle","BIG","Saarthi","Sheryians (Associate)","CAP","G2V","CLM","Moengage","PR","Influencer - Affiliates","OPS","PW Product Testing","GYAANE","Olympiad","Others","Superclass","Disha","BFSI","PUNJAB EXAMS","School of Startup(pwsos)","PW books","Chess","Semester prep","CAREER_PASS","Gmat","Particulars","Overall Marketing","PW(w/o subs)","Brand Marketing","Direct Marketing"];
+
+function applyCategoryDropdown_(sheet) {
+  const maxRows = Math.max(sheet.getMaxRows(), 2);
+  const rule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(PW_CATEGORIES, true)
+    .setAllowInvalid(true)
+    .build();
+  sheet.getRange(2, 1, maxRows - 1, 1).setDataValidation(rule);
+}
 
 function doPost(e) {
   try {
@@ -46,6 +56,7 @@ function doPost(e) {
         const range = sheet.getRange(2, 1, uniqueRows.length, uniqueRows[0].length);
         range.setValues(uniqueRows);
         range.setBackground('#FFFFFF').setFontColor('#000000').setFontWeight('normal');
+        applyCategoryDropdown_(sheet);
         appended = uniqueRows.length;
       }
     } finally {
