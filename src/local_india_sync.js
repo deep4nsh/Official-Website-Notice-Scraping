@@ -253,7 +253,7 @@ async function main() {
       const healRes = await healBrokenPortals({ onlyIds: failedLocalIds });
       if (healRes.updated.length > 0) {
         try {
-          await execFileAsync('git', ['add', 'src/config/portals.json', 'state/health_history_*.json']);
+          await execFileAsync('git', ['add', 'src/config/portals.json']);
           await execFileAsync('git', ['commit', '-m', `fix(healer): auto-update ${healRes.updated.length} broken portal URL(s)`]);
           await execFileAsync('git', ['pull', '--rebase', 'origin', 'main']);
           await execFileAsync('git', ['push', 'origin', 'main']);

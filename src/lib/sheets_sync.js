@@ -116,6 +116,7 @@ async function appendViaServiceAccount(rows, spreadsheetId, sheetName, saJson) {
 }
 
 async function appendViaWebhook(rows, webhookUrl) {
+  let totalAppended = 0;
   for (let i = 0; i < rows.length; i += BATCH_SIZE) {
     const chunk = rows.slice(i, i + BATCH_SIZE);
     const res = await requestRaw(webhookUrl, {
@@ -126,7 +127,18 @@ async function appendViaWebhook(rows, webhookUrl) {
     if (res.status < 200 || res.status >= 400) {
       throw new Error(`Sheets webhook failed (${res.status}): ${res.body}`);
     }
+    try {
+      const parsed = JSON.parse(res.body || '{}');
+      if (parsed.ok === false) {
+        throw new Error(`Sheets webhook returned error: ${parsed.error || res.body}`);
+      }
+      totalAppended += Number(parsed.appended ?? chunk.length);
+    } catch (err) {
+      if (err.message.startsWith('Sheets webhook returned error:')) throw err;
+      totalAppended += chunk.length;
+    }
   }
+  return totalAppended;
 }
 
 async function appendViaGsheetsCli(rows, spreadsheetId, sheetName) {
@@ -169,8 +181,8 @@ export async function syncNoticesToSheet(notices, options = {}) {
   }
 
   if (process.env.SHEETS_WEBHOOK_URL) {
-    await appendViaWebhook(rows, process.env.SHEETS_WEBHOOK_URL);
-    return { synced: rows.length, mode: 'APPS_SCRIPT_WEBHOOK' };
+    const synced = await appendViaWebhook(rows, process.env.SHEETS_WEBHOOK_URL);
+    return { synced, mode: 'APPS_SCRIPT_WEBHOOK' };
   }
 
   if (options.useCli || process.env.USE_GSHEETS_CLI === '1') {
