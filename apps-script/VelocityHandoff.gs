@@ -120,7 +120,7 @@ function syncOfficialTrackerToVelocity() {
       mapCategory_(category),            // C: Category
       'Main',                            // D: Sub Category
       '',                                // E: SEO SPOC
-      classifyContentType_(headline),    // F: Content Type
+      '',                                // F: Content Type
       String(headline).trim(),           // G: Topic / Primary Keyword
       '',                                // H: Secondary & LongTail KWs
       cleanUrl,                          // I: Source Link

@@ -89,7 +89,7 @@ export function mapToVelocityRow(row) {
     String(category).trim(),
     'Main',
     '',
-    classifyContentType(headline),
+    '',
     String(headline).trim(),
     '',
     cleanUrl,
