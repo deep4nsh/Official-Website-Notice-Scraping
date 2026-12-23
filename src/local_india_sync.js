@@ -14,7 +14,7 @@ import { healBrokenPortals } from './lib/url_healer.js';
 const execFileAsync = promisify(execFile);
 
 const DEFAULT_SPREADSHEET_ID = '1Svi75eGhoj0FuvrMWcdvELET6EcfUDq2yjAxOHuQw6E';
-const DEFAULT_VELOCITY_ID = '149kW5hjXsQxyULu4u3UddGDxpBFG52Am6a8tQS3gPrk';
+const DEFAULT_VELOCITY_ID = '1MMcF2siWax5hJ-Mibjf-WJXo7lrxSpVKclVsKcKTFWo';
 const GROUPS = ['central', 'psc_law', 'banking_prof', 'mgmt_tech', 'boards'];
 
 const CONFIG_DIR = path.join(os.homedir(), '.config');
