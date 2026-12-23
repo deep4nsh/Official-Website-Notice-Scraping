@@ -34,9 +34,15 @@ function classifyContentType_(headline) {
 }
 
 function toIsoYmd_(noticeDate, scrapeDate) {
+  if (noticeDate instanceof Date && !isNaN(noticeDate.getTime())) {
+    return Utilities.formatDate(noticeDate, 'Asia/Kolkata', 'yyyy-MM-dd');
+  }
   const n = String(noticeDate || '').trim();
   const dmy = n.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+  if (scrapeDate instanceof Date && !isNaN(scrapeDate.getTime())) {
+    return Utilities.formatDate(scrapeDate, 'Asia/Kolkata', 'yyyy-MM-dd');
+  }
   const s = String(scrapeDate || '').trim();
   const ymd = s.match(/^(\d{4}-\d{2}-\d{2})/);
   if (ymd) return ymd[1];
@@ -133,11 +139,16 @@ function syncOfficialTrackerToVelocity() {
   }
 
   if (toAppend.length > 0) {
-    dstSheet.insertRowsBefore(2, toAppend.length);
-    const range = dstSheet.getRange(2, 1, toAppend.length, 9);
+    const startRow = Math.max(dstLast + 1, 2);
+    const range = dstSheet.getRange(startRow, 1, toAppend.length, 9);
     range.setValues(toAppend);
     range.setBackground('#FFFFFF').setFontColor('#000000').setFontWeight('normal');
-    dstSheet.getRange(2, 1, toAppend.length, 1).setNumberFormat('yyyy-mm-dd');
+  }
+
+  const finalLast = dstSheet.getLastRow();
+  if (finalLast >= 2) {
+    dstSheet.getRange(2, 1, finalLast - 1, 1).setNumberFormat('yyyy-mm-dd');
+    dstSheet.getRange(2, 1, finalLast - 1, 9).sort([{ column: 1, ascending: true }]);
   }
   applyVelocityCategoryDropdown_(dstSheet);
 }
