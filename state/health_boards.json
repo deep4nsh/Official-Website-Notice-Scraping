@@ -7,17 +7,18 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 2926
+    "ms": 2506
   },
   {
-    "id": "gseb",
+    "id": "ahsec_assam",
     "group": "boards",
     "category": "State Board",
     "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 1,
+    "status": "ERROR",
+    "extracted": 0,
     "newCount": 0,
-    "ms": 3717
+    "error": "getaddrinfo ENOTFOUND ahsec.assam.gov.in",
+    "ms": 298
   },
   {
     "id": "wbmcc",
@@ -27,7 +28,17 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 3761
+    "ms": 3161
+  },
+  {
+    "id": "gseb",
+    "group": "boards",
+    "category": "State Board",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 1,
+    "newCount": 0,
+    "ms": 3217
   },
   {
     "id": "gsebeservice",
@@ -37,7 +48,7 @@
     "status": "OK",
     "extracted": 4,
     "newCount": 0,
-    "ms": 4185
+    "ms": 4008
   },
   {
     "id": "seba_assam",
@@ -47,17 +58,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 5011
-  },
-  {
-    "id": "bseb_inter",
-    "group": "boards",
-    "category": "State Board",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 1417
+    "ms": 4482
   },
   {
     "id": "bseb_home",
@@ -67,7 +68,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1393
+    "ms": 1321
+  },
+  {
+    "id": "bseb_inter",
+    "group": "boards",
+    "category": "State Board",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 1388
   },
   {
     "id": "mpbse",
@@ -77,27 +88,7 @@
     "status": "OK",
     "extracted": 13,
     "newCount": 0,
-    "ms": 2001
-  },
-  {
-    "id": "jac_jharkhand",
-    "group": "boards",
-    "category": "State Board",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 5,
-    "newCount": 0,
-    "ms": 3088
-  },
-  {
-    "id": "ojee",
-    "group": "boards",
-    "category": "NEET-JEE",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 7680
+    "ms": 2005
   },
   {
     "id": "tnboard",
@@ -107,7 +98,27 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 2352
+    "ms": 2184
+  },
+  {
+    "id": "jac_jharkhand",
+    "group": "boards",
+    "category": "State Board",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 5,
+    "newCount": 0,
+    "ms": 3339
+  },
+  {
+    "id": "ojee",
+    "group": "boards",
+    "category": "NEET-JEE",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 7016
   },
   {
     "id": "upmsp",
@@ -117,7 +128,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 3449
+    "ms": 3480
   },
   {
     "id": "biharcetbed",
@@ -127,7 +138,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 4009
+    "ms": 4064
   },
   {
     "id": "dhsekerala",
@@ -137,7 +148,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 4521
+    "ms": 4329
   },
   {
     "id": "bsebdeled",
@@ -147,7 +158,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 5846
+    "ms": 6036
   },
   {
     "id": "tgbie",
@@ -157,37 +168,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 3102
-  },
-  {
-    "id": "bieap",
-    "group": "boards",
-    "category": "State Board",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "EMPTY",
-    "extracted": 0,
-    "newCount": 0,
-    "ms": 4063
-  },
-  {
-    "id": "keralaboard",
-    "group": "boards",
-    "category": "State Board",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "EMPTY",
-    "extracted": 0,
-    "newCount": 0,
-    "ms": 5901
-  },
-  {
-    "id": "mahaboard",
-    "group": "boards",
-    "category": "State Board",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "OK",
-    "extracted": 10,
-    "newCount": 0,
-    "ms": 11574
+    "ms": 3088
   },
   {
     "id": "wbjeeb",
@@ -197,29 +178,37 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 13784
+    "ms": 7581
   },
   {
-    "id": "kseeb_karnataka",
+    "id": "mahaboard",
     "group": "boards",
     "category": "State Board",
     "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
+    "status": "OK",
+    "extracted": 10,
     "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://kseab.karnataka.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35038
+    "ms": 7935
   },
   {
-    "id": "wbchse",
+    "id": "keralaboard",
     "group": "boards",
     "category": "State Board",
     "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
+    "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://wbchse.wb.gov.in/result-statistics/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35030
+    "ms": 5794
+  },
+  {
+    "id": "bieap",
+    "group": "boards",
+    "category": "State Board",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "EMPTY",
+    "extracted": 0,
+    "newCount": 0,
+    "ms": 7903
   },
   {
     "id": "dpue_karnataka",
@@ -230,95 +219,18 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://dpue-exam.karnataka.gov.in/kseabdpueqpue/StudentCorner2026\", waiting until \"domcontentloaded\"\n",
-    "ms": 35030
+    "ms": 35071
   },
   {
-    "id": "wbbse",
+    "id": "kseeb_karnataka",
     "group": "boards",
     "category": "State Board",
     "method": "TIER_3_PLAYWRIGHT",
     "status": "ERROR",
     "extracted": 0,
     "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://wbbse.wb.gov.in/Web/Home?l=Z%2F%2F2JeEw6P%2FkXiUjdLauQg%3D%3D\", waiting until \"domcontentloaded\"\n",
-    "ms": 35032
-  },
-  {
-    "id": "cgbse",
-    "group": "boards",
-    "category": "State Board",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://cgbse.nic.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35037
-  },
-  {
-    "id": "bseodisha",
-    "group": "boards",
-    "category": "State Board",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://bseodisha.nic.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35033
-  },
-  {
-    "id": "chseodisha",
-    "group": "boards",
-    "category": "State Board",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://chseodisha.nic.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35037
-  },
-  {
-    "id": "ahsec_assam",
-    "group": "boards",
-    "category": "State Board",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://ahsec.assam.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35028
-  },
-  {
-    "id": "rbse",
-    "group": "boards",
-    "category": "State Board",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://rajeduboard.rajasthan.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35030
-  },
-  {
-    "id": "jkbose",
-    "group": "boards",
-    "category": "State Board",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://jkbose.jk.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35034
-  },
-  {
-    "id": "bsetelangana",
-    "group": "boards",
-    "category": "State Board",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.bse.telangana.gov.in/Index.aspx\", waiting until \"domcontentloaded\"\n",
-    "ms": 35029
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://kseab.karnataka.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35041
   },
   {
     "id": "bseap",
@@ -329,6 +241,94 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://bse.ap.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35031
+    "ms": 35038
+  },
+  {
+    "id": "wbbse",
+    "group": "boards",
+    "category": "State Board",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://wbbse.wb.gov.in/Web/Home?l=Z%2F%2F2JeEw6P%2FkXiUjdLauQg%3D%3D\", waiting until \"domcontentloaded\"\n",
+    "ms": 35043
+  },
+  {
+    "id": "wbchse",
+    "group": "boards",
+    "category": "State Board",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://wbchse.wb.gov.in/result-statistics/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35038
+  },
+  {
+    "id": "cgbse",
+    "group": "boards",
+    "category": "State Board",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://cgbse.nic.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35036
+  },
+  {
+    "id": "bseodisha",
+    "group": "boards",
+    "category": "State Board",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://bseodisha.nic.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35035
+  },
+  {
+    "id": "chseodisha",
+    "group": "boards",
+    "category": "State Board",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://chseodisha.nic.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35034
+  },
+  {
+    "id": "rbse",
+    "group": "boards",
+    "category": "State Board",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://rajeduboard.rajasthan.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35035
+  },
+  {
+    "id": "jkbose",
+    "group": "boards",
+    "category": "State Board",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://jkbose.jk.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35037
+  },
+  {
+    "id": "bsetelangana",
+    "group": "boards",
+    "category": "State Board",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.bse.telangana.gov.in/Index.aspx\", waiting until \"domcontentloaded\"\n",
+    "ms": 35032
   }
 ]
