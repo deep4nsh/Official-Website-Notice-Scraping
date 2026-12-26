@@ -7,7 +7,7 @@
     "status": "OK",
     "extracted": 11,
     "newCount": 0,
-    "ms": 1099
+    "ms": 768
   },
   {
     "id": "rbi",
@@ -17,7 +17,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1738
+    "ms": 1321
+  },
+  {
+    "id": "ibps",
+    "group": "banking_prof",
+    "category": "Banking",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 1730
   },
   {
     "id": "cfa",
@@ -27,17 +37,7 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 2586
-  },
-  {
-    "id": "lic_careers",
-    "group": "banking_prof",
-    "category": "Banking",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 3,
-    "newCount": 0,
-    "ms": 1667
+    "ms": 2991
   },
   {
     "id": "icai",
@@ -47,17 +47,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 3629
+    "ms": 4202
   },
   {
-    "id": "iibf_home",
+    "id": "lic_careers",
     "group": "banking_prof",
-    "category": "JAIIB & CAIIB",
+    "category": "Banking",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 15,
+    "extracted": 3,
     "newCount": 0,
-    "ms": 1485
+    "ms": 3438
   },
   {
     "id": "sebi",
@@ -67,7 +67,17 @@
     "status": "OK",
     "extracted": 16,
     "newCount": 0,
-    "ms": 4421
+    "ms": 5439
+  },
+  {
+    "id": "iibf_home",
+    "group": "banking_prof",
+    "category": "JAIIB & CAIIB",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 1843
   },
   {
     "id": "iibf_notice",
@@ -77,7 +87,7 @@
     "status": "OK",
     "extracted": 12,
     "newCount": 0,
-    "ms": 1445
+    "ms": 5445
   },
   {
     "id": "sidbi",
@@ -87,7 +97,7 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 8109
+    "ms": 10059
   },
   {
     "id": "unionbank",
@@ -97,7 +107,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 10263
+    "ms": 10937
   },
   {
     "id": "pfrda",
@@ -107,7 +117,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 10345
+    "ms": 11225
   },
   {
     "id": "centralbank",
@@ -117,7 +127,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 10106
+    "ms": 10492
   },
   {
     "id": "bob_career",
@@ -127,7 +137,17 @@
     "status": "OK",
     "extracted": 4,
     "newCount": 0,
-    "ms": 25411
+    "ms": 31480
+  },
+  {
+    "id": "newindia_career",
+    "group": "banking_prof",
+    "category": "Banking",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 46456
   },
   {
     "id": "canarabank",
@@ -137,7 +157,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 3527
+    "ms": 4232
   },
   {
     "id": "sbi_careers",
@@ -147,17 +167,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 4198
-  },
-  {
-    "id": "boi_career",
-    "group": "banking_prof",
-    "category": "Banking",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "EMPTY",
-    "extracted": 0,
-    "newCount": 0,
-    "ms": 11189
+    "ms": 5366
   },
   {
     "id": "uiic_recruit",
@@ -167,7 +177,17 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 4180
+    "ms": 3839
+  },
+  {
+    "id": "boi_career",
+    "group": "banking_prof",
+    "category": "Banking",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "EMPTY",
+    "extracted": 0,
+    "newCount": 0,
+    "ms": 11880
   },
   {
     "id": "icsi",
@@ -177,17 +197,7 @@
     "status": "OK",
     "extracted": 6,
     "newCount": 0,
-    "ms": 13034
-  },
-  {
-    "id": "ibps",
-    "group": "banking_prof",
-    "category": "Banking",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 14395
+    "ms": 13961
   },
   {
     "id": "indianbank",
@@ -197,7 +207,7 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 16862
+    "ms": 17614
   },
   {
     "id": "iob_careers",
@@ -208,28 +218,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.iob.bank.in/en/careers\", waiting until \"domcontentloaded\"\n",
-    "ms": 35318
-  },
-  {
-    "id": "nabard",
-    "group": "banking_prof",
-    "category": "Banking",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "ERROR",
-    "extracted": 0,
-    "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.nabard.org/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35065
-  },
-  {
-    "id": "newindia_career",
-    "group": "banking_prof",
-    "category": "Banking",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 30149
+    "ms": 36141
   },
   {
     "id": "irdai",
@@ -240,7 +229,18 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://irdai.gov.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35117
+    "ms": 35045
+  },
+  {
+    "id": "nabard",
+    "group": "banking_prof",
+    "category": "Banking",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.nabard.org/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35047
   },
   {
     "id": "pnb_recruit",
@@ -251,7 +251,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://pnb.bank.in/Recruitments-formalities.html\", waiting until \"domcontentloaded\"\n",
-    "ms": 35053
+    "ms": 35050
   },
   {
     "id": "nicl_recruit",
@@ -262,6 +262,6 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://nationalinsurance.nic.co.in/recruitment\", waiting until \"domcontentloaded\"\n",
-    "ms": 35040
+    "ms": 35043
   }
 ]
