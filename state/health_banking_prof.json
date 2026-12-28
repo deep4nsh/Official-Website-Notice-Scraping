@@ -7,7 +7,7 @@
     "status": "OK",
     "extracted": 11,
     "newCount": 0,
-    "ms": 972
+    "ms": 805
   },
   {
     "id": "rbi",
@@ -17,7 +17,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1799
+    "ms": 1595
   },
   {
     "id": "ibps",
@@ -27,7 +27,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1894
+    "ms": 1713
   },
   {
     "id": "cfa",
@@ -37,7 +37,7 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 3010
+    "ms": 2672
   },
   {
     "id": "irdai",
@@ -47,7 +47,7 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 3719
+    "ms": 3285
   },
   {
     "id": "icai",
@@ -57,7 +57,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 4071
+    "ms": 3688
   },
   {
     "id": "sebi",
@@ -67,27 +67,17 @@
     "status": "OK",
     "extracted": 16,
     "newCount": 0,
-    "ms": 4493
+    "ms": 3827
   },
   {
-    "id": "iob_careers",
+    "id": "sbi_careers",
     "group": "banking_prof",
     "category": "Banking",
     "method": "TIER_2_HTML",
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 4308
-  },
-  {
-    "id": "lic_careers",
-    "group": "banking_prof",
-    "category": "Banking",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 3,
-    "newCount": 0,
-    "ms": 3550
+    "ms": 5055
   },
   {
     "id": "sidbi",
@@ -97,17 +87,17 @@
     "status": "OK",
     "extracted": 4,
     "newCount": 0,
-    "ms": 6107
+    "ms": 5181
   },
   {
-    "id": "iibf_notice",
+    "id": "lic_careers",
     "group": "banking_prof",
-    "category": "JAIIB & CAIIB",
+    "category": "Banking",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 12,
+    "extracted": 3,
     "newCount": 0,
-    "ms": 6770
+    "ms": 5168
   },
   {
     "id": "iibf_home",
@@ -117,7 +107,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 7354
+    "ms": 4520
+  },
+  {
+    "id": "iibf_notice",
+    "group": "banking_prof",
+    "category": "JAIIB & CAIIB",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 12,
+    "newCount": 0,
+    "ms": 4454
   },
   {
     "id": "unionbank",
@@ -127,7 +127,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 11696
+    "ms": 8542
   },
   {
     "id": "pfrda",
@@ -137,7 +137,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 12101
+    "ms": 8638
   },
   {
     "id": "centralbank",
@@ -147,7 +147,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 10414
+    "ms": 7109
   },
   {
     "id": "bob_career",
@@ -157,7 +157,7 @@
     "status": "OK",
     "extracted": 4,
     "newCount": 0,
-    "ms": 14164
+    "ms": 12372
   },
   {
     "id": "canarabank",
@@ -167,7 +167,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 3902
+    "ms": 3395
   },
   {
     "id": "uiic_recruit",
@@ -177,17 +177,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 4808
-  },
-  {
-    "id": "sbi_careers",
-    "group": "banking_prof",
-    "category": "Banking",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "EMPTY",
-    "extracted": 0,
-    "newCount": 0,
-    "ms": 4950
+    "ms": 4111
   },
   {
     "id": "boi_career",
@@ -197,7 +187,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 11581
+    "ms": 11049
   },
   {
     "id": "icsi",
@@ -207,7 +197,7 @@
     "status": "OK",
     "extracted": 8,
     "newCount": 0,
-    "ms": 13472
+    "ms": 12739
   },
   {
     "id": "indianbank",
@@ -217,7 +207,7 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 17177
+    "ms": 17682
   },
   {
     "id": "newindia_career",
@@ -227,7 +217,18 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 23024
+    "ms": 11601
+  },
+  {
+    "id": "iob_careers",
+    "group": "banking_prof",
+    "category": "Banking",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.iob.bank.in/en/careers\", waiting until \"domcontentloaded\"\n",
+    "ms": 35311
   },
   {
     "id": "pnb_recruit",
@@ -238,7 +239,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://pnb.bank.in/Recruitments-formalities.html\", waiting until \"domcontentloaded\"\n",
-    "ms": 35063
+    "ms": 35042
   },
   {
     "id": "nabard",
@@ -249,7 +250,7 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.nabard.org/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35059
+    "ms": 35030
   },
   {
     "id": "nicl_recruit",
@@ -260,6 +261,6 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://nationalinsurance.nic.co.in/recruitment\", waiting until \"domcontentloaded\"\n",
-    "ms": 35061
+    "ms": 35240
   }
 ]
