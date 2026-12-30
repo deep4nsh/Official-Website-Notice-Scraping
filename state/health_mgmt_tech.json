@@ -7,17 +7,7 @@
     "status": "OK",
     "extracted": 9,
     "newCount": 0,
-    "ms": 831
-  },
-  {
-    "id": "sofworld",
-    "group": "mgmt_tech",
-    "category": "Olympiad",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 1255
+    "ms": 926
   },
   {
     "id": "ioqm",
@@ -27,7 +17,7 @@
     "status": "OK",
     "extracted": 10,
     "newCount": 0,
-    "ms": 1458
+    "ms": 1321
   },
   {
     "id": "jam",
@@ -37,17 +27,17 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 1498
+    "ms": 1401
   },
   {
-    "id": "xatonline",
+    "id": "sofworld",
     "group": "mgmt_tech",
-    "category": "MBA",
+    "category": "Olympiad",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 3,
+    "extracted": 15,
     "newCount": 0,
-    "ms": 1940
+    "ms": 1606
   },
   {
     "id": "nata",
@@ -57,7 +47,17 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 1971
+    "ms": 1707
+  },
+  {
+    "id": "xatonline",
+    "group": "mgmt_tech",
+    "category": "MBA",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 3,
+    "newCount": 0,
+    "ms": 1786
   },
   {
     "id": "uceed",
@@ -67,17 +67,7 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 2243
-  },
-  {
-    "id": "nimcet",
-    "group": "mgmt_tech",
-    "category": "NIMCET",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 6,
-    "newCount": 0,
-    "ms": 2418
+    "ms": 1878
   },
   {
     "id": "mahacet",
@@ -87,37 +77,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 2771
+    "ms": 2401
   },
   {
-    "id": "jipmat_nta",
+    "id": "nimcet",
     "group": "mgmt_tech",
-    "category": "IPMAT",
+    "category": "NIMCET",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 15,
+    "extracted": 6,
     "newCount": 0,
-    "ms": 1951
-  },
-  {
-    "id": "idp_ielts",
-    "group": "mgmt_tech",
-    "category": "IELTS",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 1,
-    "newCount": 0,
-    "ms": 2967
-  },
-  {
-    "id": "snaptest",
-    "group": "mgmt_tech",
-    "category": "MBA",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 1,
-    "newCount": 0,
-    "ms": 3150
+    "ms": 2653
   },
   {
     "id": "nmat",
@@ -127,7 +97,27 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 3446
+    "ms": 2883
+  },
+  {
+    "id": "idp_ielts",
+    "group": "mgmt_tech",
+    "category": "IELTS",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 1,
+    "newCount": 0,
+    "ms": 2950
+  },
+  {
+    "id": "snaptest",
+    "group": "mgmt_tech",
+    "category": "MBA",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 1,
+    "newCount": 0,
+    "ms": 3098
   },
   {
     "id": "nid",
@@ -137,7 +127,17 @@
     "status": "OK",
     "extracted": 12,
     "newCount": 0,
-    "ms": 4315
+    "ms": 4359
+  },
+  {
+    "id": "jipmat_nta",
+    "group": "mgmt_tech",
+    "category": "IPMAT",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 15,
+    "newCount": 0,
+    "ms": 4003
   },
   {
     "id": "nift",
@@ -147,7 +147,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 5334
+    "ms": 5613
   },
   {
     "id": "gate2027",
@@ -157,7 +157,7 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 5517
+    "ms": 5684
   },
   {
     "id": "gmat",
@@ -167,17 +167,17 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 7646
+    "ms": 6200
   },
   {
     "id": "iimcat",
     "group": "mgmt_tech",
     "category": "MBA",
     "method": "TIER_3_PLAYWRIGHT",
-    "status": "OK",
-    "extracted": 15,
+    "status": "EMPTY",
+    "extracted": 0,
     "newCount": 0,
-    "ms": 14837
+    "ms": 6236
   },
   {
     "id": "ouat",
@@ -187,7 +187,7 @@
     "status": "ERROR",
     "extracted": 0,
     "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://ouat.ac.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 36369
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at https://ouat.ac.in/\nCall log:\n  - navigating to \"https://ouat.ac.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 25147
   }
 ]
