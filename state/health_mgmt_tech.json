@@ -1,5 +1,15 @@
 [
   {
+    "id": "iapt",
+    "group": "mgmt_tech",
+    "category": "Olympiad",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 9,
+    "newCount": 0,
+    "ms": 877
+  },
+  {
     "id": "sofworld",
     "group": "mgmt_tech",
     "category": "Olympiad",
@@ -7,7 +17,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1430
+    "ms": 1272
   },
   {
     "id": "ioqm",
@@ -17,7 +27,7 @@
     "status": "OK",
     "extracted": 10,
     "newCount": 0,
-    "ms": 1471
+    "ms": 1483
   },
   {
     "id": "jam",
@@ -27,7 +37,7 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 1706
+    "ms": 1496
   },
   {
     "id": "nata",
@@ -37,17 +47,7 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 2147
-  },
-  {
-    "id": "jipmat_nta",
-    "group": "mgmt_tech",
-    "category": "IPMAT",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 15,
-    "newCount": 0,
-    "ms": 1566
+    "ms": 1905
   },
   {
     "id": "xatonline",
@@ -57,27 +57,17 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 3071
+    "ms": 1977
   },
   {
-    "id": "nimcet",
+    "id": "jipmat_nta",
     "group": "mgmt_tech",
-    "category": "NIMCET",
+    "category": "IPMAT",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 6,
+    "extracted": 15,
     "newCount": 0,
-    "ms": 3212
-  },
-  {
-    "id": "idp_ielts",
-    "group": "mgmt_tech",
-    "category": "IELTS",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 1,
-    "newCount": 0,
-    "ms": 3331
+    "ms": 1716
   },
   {
     "id": "snaptest",
@@ -87,7 +77,17 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 3380
+    "ms": 3291
+  },
+  {
+    "id": "nimcet",
+    "group": "mgmt_tech",
+    "category": "NIMCET",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 6,
+    "newCount": 0,
+    "ms": 3326
   },
   {
     "id": "nmat",
@@ -97,17 +97,17 @@
     "status": "OK",
     "extracted": 2,
     "newCount": 0,
-    "ms": 3568
+    "ms": 3363
   },
   {
-    "id": "iapt",
+    "id": "idp_ielts",
     "group": "mgmt_tech",
-    "category": "Olympiad",
+    "category": "IELTS",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 9,
+    "extracted": 1,
     "newCount": 0,
-    "ms": 5013
+    "ms": 3417
   },
   {
     "id": "nift",
@@ -117,7 +117,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 5525
+    "ms": 5356
   },
   {
     "id": "gate2027",
@@ -127,17 +127,7 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 5724
-  },
-  {
-    "id": "nid",
-    "group": "mgmt_tech",
-    "category": "Design Wallah",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 12,
-    "newCount": 0,
-    "ms": 45473
+    "ms": 5559
   },
   {
     "id": "mahacet",
@@ -147,7 +137,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 3646
+    "ms": 4284
   },
   {
     "id": "uceed",
@@ -157,7 +147,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 3965
+    "ms": 4389
   },
   {
     "id": "iimcat",
@@ -167,7 +157,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 6013
+    "ms": 6969
   },
   {
     "id": "gmat",
@@ -177,7 +167,7 @@
     "status": "OK",
     "extracted": 5,
     "newCount": 0,
-    "ms": 6122
+    "ms": 11709
   },
   {
     "id": "ouat",
@@ -187,7 +177,17 @@
     "status": "ERROR",
     "extracted": 0,
     "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://ouat.ac.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35250
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at https://ouat.ac.in/\nCall log:\n  - navigating to \"https://ouat.ac.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 24981
+  },
+  {
+    "id": "nid",
+    "group": "mgmt_tech",
+    "category": "Design Wallah",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "OK",
+    "extracted": 5,
+    "newCount": 0,
+    "ms": 29722
   }
 ]
