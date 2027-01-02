@@ -1,15 +1,5 @@
 [
   {
-    "id": "ioqm",
-    "group": "mgmt_tech",
-    "category": "Olympiad",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 10,
-    "newCount": 0,
-    "ms": 1285
-  },
-  {
     "id": "sofworld",
     "group": "mgmt_tech",
     "category": "Olympiad",
@@ -17,17 +7,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 1479
+    "ms": 1432
   },
   {
-    "id": "idp_ielts",
+    "id": "ioqm",
     "group": "mgmt_tech",
-    "category": "IELTS",
+    "category": "Olympiad",
     "method": "TIER_2_HTML",
     "status": "OK",
-    "extracted": 1,
+    "extracted": 10,
     "newCount": 0,
-    "ms": 1718
+    "ms": 1474
   },
   {
     "id": "jipmat_nta",
@@ -37,27 +27,17 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 693
+    "ms": 2167
   },
   {
-    "id": "nmat",
+    "id": "idp_ielts",
     "group": "mgmt_tech",
-    "category": "MBA",
-    "method": "TIER_2_HTML",
-    "status": "OK",
-    "extracted": 2,
-    "newCount": 0,
-    "ms": 1852
-  },
-  {
-    "id": "jam",
-    "group": "mgmt_tech",
-    "category": "IIT JAM + CSIR NET",
+    "category": "IELTS",
     "method": "TIER_2_HTML",
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 2163
+    "ms": 2872
   },
   {
     "id": "nimcet",
@@ -67,7 +47,17 @@
     "status": "OK",
     "extracted": 6,
     "newCount": 0,
-    "ms": 2466
+    "ms": 3206
+  },
+  {
+    "id": "nmat",
+    "group": "mgmt_tech",
+    "category": "MBA",
+    "method": "TIER_2_HTML",
+    "status": "OK",
+    "extracted": 2,
+    "newCount": 0,
+    "ms": 3270
   },
   {
     "id": "snaptest",
@@ -77,7 +67,7 @@
     "status": "OK",
     "extracted": 1,
     "newCount": 0,
-    "ms": 2551
+    "ms": 3613
   },
   {
     "id": "gate2027",
@@ -87,7 +77,7 @@
     "status": "OK",
     "extracted": 3,
     "newCount": 0,
-    "ms": 4190
+    "ms": 5271
   },
   {
     "id": "nift",
@@ -97,7 +87,7 @@
     "status": "OK",
     "extracted": 15,
     "newCount": 0,
-    "ms": 4626
+    "ms": 5412
   },
   {
     "id": "xatonline",
@@ -107,7 +97,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 5037
+    "ms": 3821
   },
   {
     "id": "nata",
@@ -117,7 +107,7 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 5104
+    "ms": 3953
   },
   {
     "id": "uceed",
@@ -127,27 +117,17 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 5506
-  },
-  {
-    "id": "gmat",
-    "group": "mgmt_tech",
-    "category": "Gmat",
-    "method": "TIER_3_PLAYWRIGHT",
-    "status": "OK",
-    "extracted": 5,
-    "newCount": 0,
-    "ms": 6039
+    "ms": 4149
   },
   {
     "id": "iimcat",
     "group": "mgmt_tech",
     "category": "MBA",
     "method": "TIER_3_PLAYWRIGHT",
-    "status": "EMPTY",
-    "extracted": 0,
+    "status": "OK",
+    "extracted": 15,
     "newCount": 0,
-    "ms": 6960
+    "ms": 6443
   },
   {
     "id": "mahacet",
@@ -157,7 +137,17 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 3888
+    "ms": 3511
+  },
+  {
+    "id": "gmat",
+    "group": "mgmt_tech",
+    "category": "Gmat",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "OK",
+    "extracted": 5,
+    "newCount": 0,
+    "ms": 7633
   },
   {
     "id": "nid",
@@ -167,7 +157,18 @@
     "status": "EMPTY",
     "extracted": 0,
     "newCount": 0,
-    "ms": 3892
+    "ms": 3905
+  },
+  {
+    "id": "ouat",
+    "group": "mgmt_tech",
+    "category": "Agriculture Wallah",
+    "method": "TIER_3_PLAYWRIGHT",
+    "status": "ERROR",
+    "extracted": 0,
+    "newCount": 0,
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at https://ouat.ac.in/\nCall log:\n  - navigating to \"https://ouat.ac.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 24999
   },
   {
     "id": "iapt",
@@ -178,17 +179,17 @@
     "extracted": 0,
     "newCount": 0,
     "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://iapt.org.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 36696
+    "ms": 35377
   },
   {
-    "id": "ouat",
+    "id": "jam",
     "group": "mgmt_tech",
-    "category": "Agriculture Wallah",
+    "category": "IIT JAM + CSIR NET",
     "method": "TIER_3_PLAYWRIGHT",
     "status": "ERROR",
     "extracted": 0,
     "newCount": 0,
-    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://ouat.ac.in/\", waiting until \"domcontentloaded\"\n",
-    "ms": 35035
+    "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://jam.iitkgp.ac.in/\", waiting until \"domcontentloaded\"\n",
+    "ms": 35122
   }
 ]
